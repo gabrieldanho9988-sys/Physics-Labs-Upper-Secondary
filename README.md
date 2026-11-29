@@ -48,7 +48,9 @@ During the 2018–2019 school year, **several lab sessions** were held with my s
 
 📄 **[Read the lab document (PDF)](./Lab_Resistors_Ohms_Law_Physics1.pdf)**
 
-🛠️ **[LaTeX source](./Lab_Resistors_Ohms_Law_Physics1_source/)**: every figure is drawn in code (TikZ/CircuiTikZ).
+🧊 **[Open the interactive 3D version](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/resistors-ohms-law-3d/)**: the same lab with the same text, but every figure is a 3D model that you can rotate, and moving dots show the current. It runs in the browser on computers and phones.
+
+🛠️ **[LaTeX source](./Lab_Resistors_Ohms_Law_Physics1_source/)**: every figure is drawn in code (TikZ/CircuiTikZ). The 3D version has [its own source](./Lab_Resistors_Ohms_Law_Physics1_3D_source/).
 
 > **Lab author:** Prof. Emeritus Dag Stranneby (Örebro University, Department of Science and Technology), Professor of Electronics Production and Director of Campus Alfred Nobel in Karlskoga.
 > **Layout and illustrations (version 2, November 2026):** Gabriel Danho.

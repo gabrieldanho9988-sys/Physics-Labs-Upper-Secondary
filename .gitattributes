@@ -1,0 +1,4 @@
+# Build output of the interactive 3D lab (one self-contained, minified file)
+docs/** linguist-generated=true
+# Build tooling for the 3D web version: not counted in the repository's language statistics
+Lab_Resistors_Ohms_Law_Physics1_3D_source/** linguist-detectable=false
