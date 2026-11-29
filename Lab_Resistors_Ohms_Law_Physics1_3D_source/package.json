@@ -1,0 +1,14 @@
+{
+  "name": "resistors-ohms-law-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D web version of the lab Resistors and Ohm's law (Physics 1)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}

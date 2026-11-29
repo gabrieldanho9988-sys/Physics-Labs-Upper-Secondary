@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboration: Resistorer och Ohms lag (Fysik 1) – interaktiv 3D-version</title>
+<meta name="description" content="Interaktiv 3D-version av laborationen Resistorer och Ohms lag (Fysik 1). Inspirerad av professor emeritus Dag Stranneby, Örebro universitet. Bearbetning, layout och illustrationer: Gabriel Danho.">
+<meta name="author" content="Gabriel Danho">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/resistors-ohms-law-3d/">
+<meta property="og:title" content="Laboration: Resistorer och Ohms lag (Fysik 1) – interaktiv 3D-version">
+<meta property="og:description" content="Samma laboration som PDF:en, men med alla figurer i 3D som går att vrida. Resistansmätning, serie- och parallellkoppling samt verifiering av Ohms lag.">
+<meta property="og:image" content="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/resistors-ohms-law-3d/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 3D graphics: three.js (MIT License). Fonts: Fira Sans and Fira Math (SIL Open Font License 1.1), embedded as subsets. -->
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-title"><b>Resistorer och Ohms lag</b><span class="tb-dot">·</span>interaktiv 3D-version</div>
+  <p class="tb-hint">Dra i figurerna för att vrida dem. De gula prickarna visar strömmens riktning (från + till −).</p>
+  <a class="tb-pdf" href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/Lab_Resistors_Ohms_Law_Physics1.pdf" target="_blank" rel="noopener">PDF-version<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3h8v8M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+<main class="doc">
+
+<!-- =====================================================================  SIDA 1 -->
+<article class="sheet first" id="sida-1">
+  <div class="kicker"><span class="k">FYSIK 1 · ELLÄRA · LABORATION</span><span class="ver">Version 2 · november 2026</span></div>
+  <h1>Resistorer och Ohms lag</h1>
+  <p class="subtitle">Resistansmätning, serie- och parallellkoppling samt verifiering av Ohms lag</p>
+  <div class="grad" aria-hidden="true"></div>
+  <p class="attrib">Inspirerad av professor emeritus <span class="ink">Dag Stranneby</span>, Örebro universitet<span class="sep">·</span>Bearbetning, layout och illustrationer: <span class="ink">Gabriel Danho</span></p>
+  <div class="namerow">
+    <label class="ans"><span class="fl">Namn</span><input class="svar w72" data-save="namn" autocomplete="off"></label>
+    <label class="ans"><span class="fl">Klass</span><input class="svar w24" data-save="klass" autocomplete="off"></label>
+    <label class="ans"><span class="fl">Datum</span><input class="svar w32" data-save="datum" autocomplete="off"></label>
+  </div>
+
+  <section class="box info">
+    <h3 class="boxtitle">Syfte</h3>
+    <ul>
+      <li>Att mäta resistans med en digital multimeter och jämföra med motståndens färgkod.</li>
+      <li>Att undersöka hur resistanser kombineras vid serie- och parallellkoppling.</li>
+      <li>Att verifiera Ohms lag genom att jämföra uppmätt och beräknad ström.</li>
+    </ul>
+    <p class="accentnote">Läs förberedelsen om multimetern på <a href="#forberedelse">sidan 7</a> innan du börjar.</p>
+  </section>
+
+  <h2 class="sec unnum">Utrustning</h2>
+  <div class="eqgrid">
+    <div class="eqcard"><div class="stage" data-scene="eq-psu"></div>
+      <div class="eqtext"><h4>Spänningsaggregat (DC)</h4><p class="eng">eng. DC power supply</p><p>Likspänningskälla. Ställ in 9&nbsp;V för serie- och parallellkopplingen.</p></div></div>
+    <div class="eqcard"><div class="stage" data-scene="eq-dmm"></div>
+      <div class="eqtext"><h4>Digital multimeter</h4><p class="eng">eng. multimeter</p><p>Mäter spänning (V), ström (A) och resistans (Ω).</p></div></div>
+    <div class="eqcard"><div class="stage" data-scene="eq-leads"></div>
+      <div class="eqtext"><h4>Labbsladdar</h4><p class="eng">eng. test leads</p><p>Röd sladd till plus (+), svart sladd till minus (−) eller COM.</p></div></div>
+    <div class="eqcard"><div class="stage" data-scene="eq-bb"></div>
+      <div class="eqtext"><h4>Kopplingsdäck</h4><p class="eng">eng. breadboard</p><p>Hålen i varje kolumn (a–e, f–j) är ihopkopplade, liksom hålen längs skenorna.</p></div></div>
+    <div class="eqcard"><div class="stage" data-scene="eq-res"></div>
+      <div class="eqtext"><h4>Resistorer</h4><p class="eng">eng. resistors</p><p>1&nbsp;st 220&nbsp;Ω, 1&nbsp;st 330&nbsp;Ω och 2&nbsp;st 470&nbsp;Ω. Ohmska: följer Ohms lag.</p></div></div>
+    <div class="eqcard"><div class="stage" data-scene="eq-led"></div>
+      <div class="eqtext"><h4>Lysdiod, röd</h4><p class="eng">eng. LED</p><p>Ca 2&nbsp;V och högst 20&nbsp;mA. Icke-ohmsk: följer <em>inte</em> Ohms lag.</p></div></div>
+  </div>
+
+  <div class="two">
+    <section class="box info">
+      <h3 class="boxtitle">Ohms lag</h3>
+      <div class="ohmrow">
+        <span class="ohmbig"><var>U</var> = <var>R</var> · <var>I</var></span>
+        <svg class="ohmtri" viewBox="0 0 70 62" aria-hidden="true">
+          <path d="M4 58H66L35 4Z" fill="#fff" stroke="#2A74B8" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M16 37H54M35 58V37" stroke="#2A74B8" stroke-width="1.3"/>
+          <text x="35" y="31" text-anchor="middle">U</text><text x="24.5" y="52" text-anchor="middle">R</text><text x="45.5" y="52" text-anchor="middle">I</text>
+        </svg>
+        <table class="sym"><tr><td><var>U</var></td><td>spänning (V)</td></tr><tr><td><var>R</var></td><td>resistans (Ω)</td></tr><tr><td><var>I</var></td><td>ström (A)</td></tr></table>
+      </div>
+      <p class="small muted">På engelska skrivs lagen <var>V</var> = <var>IR</var>. Den är uppkallad efter den tyske fysikern Georg Simon Ohm (1789–1854).</p>
+    </section>
+    <section class="box warn">
+      <h3 class="boxtitle"><svg class="warnicon" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 30H34L18 2Z" fill="#C2410C" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 11.5V21" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="25.6" r="1.9" fill="#fff"/></svg>Säkerhet och god laborationssed</h3>
+      <ul>
+        <li>Mät resistans bara i en spänningslös krets.</li>
+        <li>Lysdioden ska alltid ha ett förkopplingsmotstånd – aldrig direkt på 9&nbsp;V.</li>
+        <li>Vid strömmätning sitter multimetern i serie, aldrig direkt över spänningskällan.</li>
+        <li>Stäng av aggregatet innan du kopplar om.</li>
+      </ul>
+    </section>
+  </div>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 1 av 7</span></footer>
+</article>
+
+<!-- =====================================================================  SIDA 2 -->
+<article class="sheet" id="sida-2">
+  <header class="ph"><span class="ph-l">Laboration <b>·</b> Resistorer och Ohms lag</span><span class="ph-r">Fysik 1 · Ellära</span></header>
+  <h2 class="sec"><span class="badge">1</span>Mätning av resistans</h2>
+  <p>Mät resistansen hos de fyra motstånden med multimetern. Ställ vridomkopplaren på Ω, sätt den röda sladden i uttaget V&nbsp;Ω och den svarta i COM. Håll mätspetsarna mot motståndets ben (<a class="ref" href="#figur-1">figur 1</a>) och jämför det uppmätta värdet med det nominella värde som färgkoden anger.</p>
+
+  <div class="tablewrap">
+  <table class="rtable">
+    <thead><tr><th>Motstånd</th><th>Färgkod</th><th>Nominellt värde</th><th>Uppmätt värde</th><th>Avvikelse</th></tr></thead>
+    <tbody>
+      <tr><td><var>R</var><sub>1</sub></td>
+        <td><svg class="ricon" viewBox="0 0 64 16" aria-label="röd, röd, brun, guld"><path d="M0 8H64" stroke="#9AA5B1" stroke-width="1.6"/><rect x="14" y="2.4" width="36" height="11.2" rx="4.6" fill="#DDBF8C" stroke="#9C7B4F" stroke-width=".7"/><rect x="19" y="2.6" width="3.6" height="10.8" fill="#D7322E"/><rect x="25.6" y="2.6" width="3.6" height="10.8" fill="#D7322E"/><rect x="32.2" y="2.6" width="3.6" height="10.8" fill="#7A4A26"/><rect x="42.2" y="2.6" width="3.6" height="10.8" fill="#C9A13A"/><rect x="15" y="3.6" width="34" height="2.2" rx="1.1" fill="#fff" opacity=".28"/></svg></td>
+        <td>220&nbsp;Ω</td><td><span class="ans"><input class="svar" data-save="r1-uppmatt" inputmode="decimal" aria-label="R1 uppmätt värde i ohm"><span class="u">Ω</span></span></td><td><span class="ans"><input class="svar w17" data-save="r1-avvikelse" inputmode="decimal" aria-label="R1 avvikelse i procent"><span class="u">%</span></span></td></tr>
+      <tr><td><var>R</var><sub>2</sub></td>
+        <td><svg class="ricon" viewBox="0 0 64 16" aria-label="orange, orange, brun, guld"><path d="M0 8H64" stroke="#9AA5B1" stroke-width="1.6"/><rect x="14" y="2.4" width="36" height="11.2" rx="4.6" fill="#DDBF8C" stroke="#9C7B4F" stroke-width=".7"/><rect x="19" y="2.6" width="3.6" height="10.8" fill="#F28C1E"/><rect x="25.6" y="2.6" width="3.6" height="10.8" fill="#F28C1E"/><rect x="32.2" y="2.6" width="3.6" height="10.8" fill="#7A4A26"/><rect x="42.2" y="2.6" width="3.6" height="10.8" fill="#C9A13A"/><rect x="15" y="3.6" width="34" height="2.2" rx="1.1" fill="#fff" opacity=".28"/></svg></td>
+        <td>330&nbsp;Ω</td><td><span class="ans"><input class="svar" data-save="r2-uppmatt" inputmode="decimal" aria-label="R2 uppmätt värde i ohm"><span class="u">Ω</span></span></td><td><span class="ans"><input class="svar w17" data-save="r2-avvikelse" inputmode="decimal" aria-label="R2 avvikelse i procent"><span class="u">%</span></span></td></tr>
+      <tr><td><var>R</var><sub>3</sub></td>
+        <td><svg class="ricon" viewBox="0 0 64 16" aria-label="gul, violett, brun, guld"><path d="M0 8H64" stroke="#9AA5B1" stroke-width="1.6"/><rect x="14" y="2.4" width="36" height="11.2" rx="4.6" fill="#DDBF8C" stroke="#9C7B4F" stroke-width=".7"/><rect x="19" y="2.6" width="3.6" height="10.8" fill="#F4C515"/><rect x="25.6" y="2.6" width="3.6" height="10.8" fill="#7D3FB0"/><rect x="32.2" y="2.6" width="3.6" height="10.8" fill="#7A4A26"/><rect x="42.2" y="2.6" width="3.6" height="10.8" fill="#C9A13A"/><rect x="15" y="3.6" width="34" height="2.2" rx="1.1" fill="#fff" opacity=".28"/></svg></td>
+        <td>470&nbsp;Ω</td><td><span class="ans"><input class="svar" data-save="r3-uppmatt" inputmode="decimal" aria-label="R3 uppmätt värde i ohm"><span class="u">Ω</span></span></td><td><span class="ans"><input class="svar w17" data-save="r3-avvikelse" inputmode="decimal" aria-label="R3 avvikelse i procent"><span class="u">%</span></span></td></tr>
+      <tr><td><var>R</var><sub>4</sub></td>
+        <td><svg class="ricon" viewBox="0 0 64 16" aria-label="gul, violett, brun, guld"><path d="M0 8H64" stroke="#9AA5B1" stroke-width="1.6"/><rect x="14" y="2.4" width="36" height="11.2" rx="4.6" fill="#DDBF8C" stroke="#9C7B4F" stroke-width=".7"/><rect x="19" y="2.6" width="3.6" height="10.8" fill="#F4C515"/><rect x="25.6" y="2.6" width="3.6" height="10.8" fill="#7D3FB0"/><rect x="32.2" y="2.6" width="3.6" height="10.8" fill="#7A4A26"/><rect x="42.2" y="2.6" width="3.6" height="10.8" fill="#C9A13A"/><rect x="15" y="3.6" width="34" height="2.2" rx="1.1" fill="#fff" opacity=".28"/></svg></td>
+        <td>470&nbsp;Ω</td><td><span class="ans"><input class="svar" data-save="r4-uppmatt" inputmode="decimal" aria-label="R4 uppmätt värde i ohm"><span class="u">Ω</span></span></td><td><span class="ans"><input class="svar w17" data-save="r4-avvikelse" inputmode="decimal" aria-label="R4 avvikelse i procent"><span class="u">%</span></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tablenote">Avvikelse = <span class="frac"><span>uppmätt − nominellt</span><span>nominellt</span></span> · 100&nbsp;%.<span class="gap"></span>Det guldfärgade bandet anger toleransen ±5&nbsp;%.</p>
+
+  <figure class="fig" id="figur-1">
+    <div class="stage" data-scene="measure-r" style="--fw:.62;--ar:1.70"></div>
+    <figcaption><b>Figur 1.</b> Resistansmätning: multimetern i läge Ω, röd sladd i uttaget V&nbsp;Ω och svart sladd i COM.</figcaption>
+  </figure>
+
+  <h3 class="sub">Amperemeter och voltmeter</h3>
+  <p>Multimetern kan också mäta ström (amperemeter) och spänning (voltmeter). För att mätinstrumentet inte ska påverka kretsen är det uppbyggt på olika sätt i de två fallen (<a class="ref" href="#figur-2">figur 2</a>).</p>
+
+  <figure class="fig" id="figur-2">
+    <div class="stage" data-scene="meters-internal" style="--fw:.92;--ar:3.3"></div>
+    <figcaption><b>Figur 2.</b> Principskiss för ett analogt instrument. Inuti sitter ett känsligt visarinstrument G (galvanometer). a)&nbsp;Amperemeter med en liten shuntresistans <var>R</var><sub>sh</sub>. b)&nbsp;Voltmeter med en stor seriekopplad resistans <var>R</var><sub>s</sub>.</figcaption>
+  </figure>
+
+  <section class="box info">
+    <p><b class="obs">OBS!</b> En <b>amperemeter</b> har mycket <b>låg</b> inre resistans och kopplas i <b>serie</b> med komponenten.<br>
+    <b class="obs">OBS!</b> En <b>voltmeter</b> har mycket <b>hög</b> inre resistans och kopplas <b>parallellt</b> med komponenten.</p>
+  </section>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 2 av 7</span></footer>
+</article>
+
+<!-- =====================================================================  SIDA 3 -->
+<article class="sheet" id="sida-3">
+  <header class="ph"><span class="ph-l">Laboration <b>·</b> Resistorer och Ohms lag</span><span class="ph-r">Fysik 1 · Ellära</span></header>
+  <h2 class="sec"><span class="badge">2</span>Seriekoppling av motstånd</h2>
+  <p>Seriekoppla två av motstånden och den röda lysdioden på kopplingsdäcket – du bestämmer själv vilka två motstånd (<a class="ref" href="#figur-3">figur 3</a> och <a class="ref" href="#figur-4">4</a>).</p>
+
+  <figure class="fig" id="figur-3">
+    <div class="stage" data-scene="series-schem" style="--fw:.80;--ar:2.75"></div>
+    <figcaption><b>Figur 3.</b> a) Två seriekopplade motstånd kan ersättas av en resistans <var>R</var><sub>serie</sub>. b)&nbsp;Kretsen som du kopplar upp.</figcaption>
+  </figure>
+
+  <div class="formula">Vid seriekoppling adderas resistanserna:<span class="qq"></span><var>R</var><sub>serie</sub> = <var>R</var><sub><var>A</var></sub> + <var>R</var><sub><var>B</var></sub></div>
+
+  <ol>
+    <li>Mät resistansen över de två motstånden (inte över lysdioden) med multimetern, utan att spänningsaggregatet är anslutet.</li>
+    <li>Beräkna <var>R</var><sub>serie</sub> med formeln och jämför med mätningen.</li>
+    <li>Anslut 9&nbsp;V. Lysdioden ska lysa – gör den inte det sitter den troligen åt fel håll.</li>
+  </ol>
+  <div class="ansrow">
+    <label class="ans"><span class="fl"><var>R</var><sub>serie</sub>, uppmätt</span><input class="svar" data-save="rserie-uppmatt" inputmode="decimal"><span class="u">Ω</span></label>
+    <label class="ans"><span class="fl"><var>R</var><sub>serie</sub>, beräknad</span><input class="svar" data-save="rserie-beraknad" inputmode="decimal"><span class="u">Ω</span></label>
+  </div>
+
+  <figure class="fig" id="figur-4">
+    <div class="stage" data-scene="series-bb" style="--fw:.74;--ar:2.15"></div>
+    <figcaption><b>Figur 4.</b> Kopplingsdäck: <var>R</var><sub><var>A</var></sub> och <var>R</var><sub><var>B</var></sub> i serie med lysdioden. De markerade kolumnerna är elektriskt ihopkopplade.</figcaption>
+  </figure>
+
+  <p>Spänningen delas mellan motstånden. Summan av delspänningarna är lika med källans spänning:</p>
+  <div class="formula"><var>U</var><sub>batteri</sub> = <var>U</var><sub><var>R</var><sub>1</sub></sub> + <var>U</var><sub><var>R</var><sub>2</sub></sub><span class="qq2"></span><span class="muted">Exempel:</span><span class="q"></span>9,0&nbsp;V = 4,50&nbsp;V + 4,50&nbsp;V</div>
+
+  <figure class="fig" id="figur-5">
+    <div class="stage" data-scene="series-example" style="--fw:.62;--ar:1.85"></div>
+    <figcaption><b>Figur 5.</b> Exempel med två lika motstånd. Strömmen är densamma i hela kretsen: <var>I</var> = <var>U</var>/<var>R</var><sub>serie</sub> = 9,0&nbsp;V/20,0&nbsp;Ω = 0,45&nbsp;A.</figcaption>
+  </figure>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 3 av 7</span></footer>
+</article>
+
+<!-- =====================================================================  SIDA 4 -->
+<article class="sheet" id="sida-4">
+  <header class="ph"><span class="ph-l">Laboration <b>·</b> Resistorer och Ohms lag</span><span class="ph-r">Fysik 1 · Ellära</span></header>
+  <h2 class="sec"><span class="badge">3</span>Parallellkoppling av motstånd</h2>
+  <p>Parallellkoppla två av motstånden på kopplingsdäcket – du bestämmer själv vilka två (<a class="ref" href="#figur-6">figur 6</a> och <a class="ref" href="#figur-7">7</a>).</p>
+
+  <figure class="fig" id="figur-6">
+    <div class="figbody pschem">
+      <div class="stage" data-scene="parallel-schem" style="--ar:1.95"></div>
+      <div class="sideformula">
+        <div><span class="frac"><span>1</span><span><var>R</var><sub>parallell</sub></span></span> = <span class="frac"><span>1</span><span><var>R</var><sub><var>A</var></sub></span></span> + <span class="frac"><span>1</span><span><var>R</var><sub><var>B</var></sub></span></span></div>
+        <div><span class="iff">⟺</span><span class="q"></span><var>R</var><sub>parallell</sub> = <span class="frac"><span><var>R</var><sub><var>A</var></sub> · <var>R</var><sub><var>B</var></sub></span><span><var>R</var><sub><var>A</var></sub> + <var>R</var><sub><var>B</var></sub></span></span></div>
+      </div>
+    </div>
+    <figcaption><b>Figur 6.</b> Två parallellkopplade motstånd och formeln för deras sammanlagda resistans.</figcaption>
+  </figure>
+
+  <ol>
+    <li>Mät resistansen hos parallellkopplingen med multimetern, utan att spänningsaggregatet är anslutet.</li>
+    <li>Beräkna <var>R</var><sub>parallell</sub> med formeln och jämför med mätningen.</li>
+  </ol>
+  <div class="ansrow">
+    <label class="ans"><span class="fl"><var>R</var><sub>parallell</sub>, uppmätt</span><input class="svar" data-save="rpar-uppmatt" inputmode="decimal"><span class="u">Ω</span></label>
+    <label class="ans"><span class="fl"><var>R</var><sub>parallell</sub>, beräknad</span><input class="svar" data-save="rpar-beraknad" inputmode="decimal"><span class="u">Ω</span></label>
+  </div>
+
+  <figure class="fig" id="figur-7">
+    <div class="stage" data-scene="parallel-bb" style="--fw:.74;--ar:2.3"></div>
+    <figcaption><b>Figur 7.</b> Kopplingsdäck: båda motstånden sitter mellan samma två kolumner och är därför parallellkopplade.</figcaption>
+  </figure>
+
+  <section class="box tip">
+    <p><b class="tipt">Tips.</b> Vill du även mäta spänningarna med 9&nbsp;V anslutet? Använd då de två 470&nbsp;Ω-motstånden (<var>P</var> = <var>U</var><sup>2</sup>/<var>R</var> ≈ 0,17&nbsp;W per motstånd). Med 220&nbsp;Ω blir effekten ≈ 0,37&nbsp;W, vilket är för mycket för ett vanligt 0,25&nbsp;W-motstånd.</p>
+  </section>
+
+  <p>Över parallella grenar är spänningen densamma:</p>
+  <div class="formula"><var>U</var><sub>batteri</sub> = <var>U</var><sub><var>R</var><sub>1</sub></sub> = <var>U</var><sub><var>R</var><sub>2</sub></sub><span class="qq2"></span><span class="muted">Exempel:</span><span class="q"></span>9,0&nbsp;V = 9,0&nbsp;V = 9,0&nbsp;V</div>
+
+  <figure class="fig" id="figur-8">
+    <div class="stage" data-scene="parallel-example" style="--fw:.72;--ar:2.05"></div>
+    <figcaption><b>Figur 8.</b> Exempel med två lika motstånd. Strömmen delar upp sig, <var>I</var> = <var>I</var><sub>1</sub> + <var>I</var><sub>2</sub> = 0,90&nbsp;A + 0,90&nbsp;A = 1,80&nbsp;A, medan spänningen över varje gren är 9,00&nbsp;V.</figcaption>
+  </figure>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 4 av 7</span></footer>
+</article>
+
+<!-- =====================================================================  SIDA 5 -->
+<article class="sheet" id="sida-5">
+  <header class="ph"><span class="ph-l">Laboration <b>·</b> Resistorer och Ohms lag</span><span class="ph-r">Fysik 1 · Ellära</span></header>
+  <h2 class="sec"><span class="badge">4</span>Verifiering av Ohms lag</h2>
+  <p>Ohms lag beskriver hur stor strömmen <var>I</var> genom en resistans <var>R</var> blir när spänningen <var>U</var> över resistansen är känd. <var>U</var> och <var>I</var> är direkt proportionella, och resistansen <var>R</var> är proportionalitetskonstanten:</p>
+  <div class="formula"><var>U</var> = <var>R</var> · <var>I</var><span class="qq"></span><span class="iff">⟺</span><span class="qq"></span><var>I</var> = <span class="frac"><span><var>U</var></span><span><var>R</var></span></span></div>
+  <p><var>U</var> är den <b>oberoende variabeln</b> (den vi ställer in) och <var>I</var> är den <b>beroende variabeln</b> (den vi mäter).</p>
+
+  <figure class="fig" id="figur-9">
+    <div class="graph" data-graph="iu" style="--fw:.64"></div>
+    <figcaption><b>Figur 9.</b> <var>I</var>–<var>U</var>-graf (principskiss). För resistorn är grafen en rät linje genom origo med lutningen Δ<var>I</var>/Δ<var>U</var> = 1/<var>R</var>. Lysdioden leder nästan ingen ström under ca 1,7&nbsp;V och följer därför inte Ohms lag.</figcaption>
+  </figure>
+
+  <p>Koppla upp spänningsaggregatet med <var>U</var> = 9&nbsp;V, multimetern som amperemeter och två motstånd i serie (välj själv) enligt <a class="ref" href="#figur-10">figur 10</a>.</p>
+
+  <figure class="fig" id="figur-10">
+    <div class="stage" data-scene="ohm-setup" style="--fw:.70;--ar:1.9"></div>
+    <figcaption><b>Figur 10.</b> Uppkoppling för strömmätning. Exempel: med <var>R</var><sub><var>A</var></sub> = 220&nbsp;Ω och <var>R</var><sub><var>B</var></sub> = 470&nbsp;Ω blir <var>I</var> = 9&nbsp;V/690&nbsp;Ω ≈ 13&nbsp;mA.</figcaption>
+  </figure>
+
+  <section class="box warn">
+    <h3 class="boxtitle"><svg class="warnicon" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 30H34L18 2Z" fill="#C2410C" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 11.5V21" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="25.6" r="1.9" fill="#fff"/></svg>OBS! Strömmätning</h3>
+    <p>Multimetern får <b>aldrig</b> kopplas direkt över spänningskällan när den mäter ström. Den ska alltid sitta i <b>serie</b> med ett motstånd som begränsar strömmen. Flytta tillbaka den röda sladden till uttaget V&nbsp;Ω när du är klar.</p>
+  </section>
+
+  <p>Beräkna med hjälp av Ohms lag vilken ström det bör bli, och jämför med mätningen.</p>
+  <div class="ansrow single">
+    <label class="ans"><span class="fl"><var>I</var> = <span class="frac"><span><var>U</var></span><span><var>R</var><sub><var>A</var></sub> + <var>R</var><sub><var>B</var></sub></span></span> =</span><input class="svar w52" data-save="i-formel" autocomplete="off"></label>
+  </div>
+  <div class="ansrow">
+    <label class="ans"><span class="fl"><var>I</var>, uppmätt</span><input class="svar" data-save="i-uppmatt" inputmode="decimal"><span class="u">mA</span></label>
+    <label class="ans"><span class="fl"><var>I</var>, beräknad</span><input class="svar" data-save="i-beraknad" inputmode="decimal"><span class="u">mA</span></label>
+  </div>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 5 av 7</span></footer>
+</article>
+
+<!-- =====================================================================  SIDA 6 -->
+<article class="sheet" id="sida-6">
+  <header class="ph"><span class="ph-l">Laboration <b>·</b> Resistorer och Ohms lag</span><span class="ph-r">Fysik 1 · Ellära</span></header>
+  <h2 class="sec"><span class="badge">5</span>Fördjupning: mätning och beräkning</h2>
+  <p>Varför får vi inte exakt samma värde när vi mäter som när vi räknar? Formlerna beskriver idealiserade komponenter, medan verkliga ledare och motstånd har egenskaper som formlerna inte tar hänsyn till. Resistansen hos en tråd beror på materialet (resistiviteten <var>ρ</var>), längden <var>L</var> och tvärsnittsarean <var>A</var>:</p>
+  <div class="formula"><var>R</var> = <var>ρ</var> · <span class="frac"><span><var>L</var></span><span><var>A</var></span></span><span class="qq"></span><span class="muted small">En längre och tunnare tråd har större resistans.</span></div>
+
+  <figure class="fig" id="figur-11">
+    <div class="figbody wire">
+      <div class="stage" data-scene="wire" style="--ar:1.62"></div>
+    </div>
+    <figcaption><b>Figur 11.</b> Två trådar av samma material men med olika form. Värdena kommer från PhET-simuleringen <em>Resistance in a Wire</em> (University of Colorado Boulder), där du kan undersöka sambandet själv.</figcaption>
+  </figure>
+
+  <p><b>Uppgift.</b> Kontrollera resistansen för tråd A och tråd B genom att räkna själv.</p>
+  <div class="ansrow">
+    <label class="ans"><span class="fl">Tråd A: <var>R</var> =</span><input class="svar" data-save="trad-a" inputmode="decimal"><span class="u">Ω</span></label>
+    <label class="ans"><span class="fl">Tråd B: <var>R</var> =</span><input class="svar" data-save="trad-b" inputmode="decimal"><span class="u">Ω</span></label>
+  </div>
+
+  <section class="box disc">
+    <h3 class="boxtitle">Diskussion</h3>
+    <ol>
+      <li>Jämför uppmätta och beräknade värden i uppgift 1–4. Hur stor är den relativa avvikelsen? Ligger den inom motståndens tolerans (±5&nbsp;%)?</li>
+      <li>Vilka felkällor kan förklara skillnaderna? Tänk på motståndens tolerans, kontakterna i kopplingsdäcket och sladdarna samt multimeterns noggrannhet.</li>
+      <li>Varför följer lysdioden inte Ohms lag? Använd <var>I</var>–<var>U</var>-grafen i <a class="ref" href="#figur-9">figur 9</a>.</li>
+      <li>Varför ska en amperemeter ha låg och en voltmeter hög inre resistans?</li>
+    </ol>
+  </section>
+
+  <h3 class="notes-t" id="anteckningar">Svar och anteckningar</h3>
+  <textarea class="lined" rows="7" data-save="anteckningar" aria-labelledby="anteckningar"></textarea>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 6 av 7</span></footer>
+</article>
+
+<!-- =====================================================================  SIDA 7 -->
+<article class="sheet" id="sida-7">
+  <header class="ph"><span class="ph-l">Laboration <b>·</b> Resistorer och Ohms lag</span><span class="ph-r">Fysik 1 · Ellära</span></header>
+  <h2 class="sec unnum" id="forberedelse">Förberedelse: så använder du multimetern</h2>
+  <p>Läs igenom den här sidan före laborationen. Samma instrument mäter spänning, ström och resistans – det som avgör är läget på vridomkopplaren och vilka uttag sladdarna sitter i.</p>
+
+  <figure class="fig" id="figur-12">
+    <div class="stage" data-scene="dmm-functions" style="--fw:1;--ar:1.6"></div>
+    <figcaption><b>Figur 12.</b> Multimeterns delar och funktioner.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <h3 class="sub">Strömmätning: i serie</h3>
+      <figure class="fig" id="figur-13">
+        <div class="stage" data-scene="ammeter-series" style="--fw:1;--ar:1.34"></div>
+        <figcaption><b>Figur 13.</b> Amperemetern kopplas i <b>serie</b>, så att all ström går genom den. Läge A<span class="dc"></span> och röd sladd i uttaget 10A, eftersom strömmen <var>I</var> = <var>U</var>/<var>R</var> = 1,5&nbsp;V/1&nbsp;Ω = 1,5&nbsp;A är större än vad mA-uttaget tål.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h3 class="sub">Spänningsmätning: parallellt</h3>
+      <figure class="fig" id="figur-14">
+        <div class="stage" data-scene="voltmeter-parallel" style="--fw:1;--ar:1.6"></div>
+        <figcaption><b>Figur 14.</b> Voltmetern kopplas <b>parallellt</b> över komponenten. Läge V<span class="dc"></span> och röd sladd i uttaget V&nbsp;Ω. I en krets med ett batteri och en lampa mäts 1,5&nbsp;V både över batteriet och över lampan.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <footer class="pf"><span>Inspirerad av professor emeritus Dag Stranneby, Örebro universitet<span class="sep">·</span>Bearbetning: Gabriel Danho</span><span>Sida 7 av 7</span></footer>
+</article>
+
+</main>
+<p class="colophon">Svaren du skriver i fälten sparas bara i din egen webbläsare.</p>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
