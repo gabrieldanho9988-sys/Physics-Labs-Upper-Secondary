@@ -2,7 +2,7 @@
 
 LaTeX source for [`Lab_Resistors_Ohms_Law_Physics1.pdf`](../Lab_Resistors_Ohms_Law_Physics1.pdf), a seven-page Physics 1 lab in Swedish (*Resistorer och Ohms lag*).
 
-The lab is inspired by Prof. Emeritus Dag Stranneby (Örebro University). Version 2 (November 2026) has a new layout and original illustrations by Gabriel Danho. Every figure is drawn in code with TikZ, CircuiTikZ and pgfplots, so the document contains no third-party images.
+Lab by Prof. Emeritus Dag Stranneby (Örebro University). Version 2 (November 2026): revised layout and new illustrations by Gabriel Danho, published with Prof. Stranneby's approval. Every figure is drawn in code with TikZ, CircuiTikZ and pgfplots, so the document contains no third-party images.
 
 ## Contents
 

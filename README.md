@@ -53,7 +53,7 @@ During the 2018–2019 school year, **several lab sessions** were held with my s
 🛠️ **[LaTeX source](./Lab_Resistors_Ohms_Law_Physics1_source/)**: every figure is drawn in code (TikZ/CircuiTikZ). The 3D version has [its own source](./Lab_Resistors_Ohms_Law_Physics1_3D_source/).
 
 > **Lab author:** Prof. Emeritus Dag Stranneby (Örebro University, Department of Science and Technology), Professor of Electronics Production and Director of Campus Alfred Nobel in Karlskoga.
-> **Layout and illustrations (version 2, November 2026):** Gabriel Danho.
+> **Revised layout, new illustrations and interactive 3D version (version 2, November 2026):** Gabriel Danho, published with Prof. Stranneby's approval.
 
 Topics covered in this lab:
 - measuring resistance with a multimeter
