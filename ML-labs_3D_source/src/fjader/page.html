@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML-labb 3: Tyngdkraft, fjäderkraft och parameterskattning – 3D-sammanfattning</title>
+<meta name="title-sv" content="ML-labb 3: Tyngdkraft, fjäderkraft och parameterskattning – 3D-sammanfattning">
+<meta name="title-en" content="ML lab 3: Gravity, spring force and parameter estimation – 3D summary">
+<meta name="description" content="Interaktiv 3D-sammanfattning av ML-labb 3 (Fysik 1): g och k ur mätdata med rörelsesensor, träning och testning – och hur samma fysik används i sjukvården: elastografi med ultraljud och fallskydd. Gabriel Danho, 2026.">
+<meta name="author" content="Gabriel Danho">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/">
+<meta property="og:title" content="ML-labb 3: Tyngdkraft, fjäderkraft och parameterskattning – 3D-sammanfattning">
+<meta property="og:description" content="Fysik och maskininlärning i 3D: en boll, en fjäder och en rörelsesensor – och samma fysik i ultraljud och fallskydd.">
+<meta property="og:locale" content="sv_SE">
+<!-- 3D graphics: three.js (MIT License). Fonts: Fira Sans and Fira Math (SIL Open Font License 1.1), embedded as subsets. -->
+<style>
+/*FONTS*/
+/*CSS*/
+:root { --lab: #0F8C80; --labsoft: #E2F3F1; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-title"><b>ML-labb 3 · <span class="sv">Tyngdkraft och fjäderkraft</span><span class="en">Gravity and spring force</span></b><span class="tb-dot">·</span><span class="sv">3D-sammanfattning</span><span class="en">3D summary</span></div>
+  <p class="tb-hint"><span class="sv">Dra i figurerna för att vrida dem.</span><span class="en">Drag the figures to rotate them.</span></p>
+  <div class="tb-links">
+    <a class="pill" href="https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb" target="_blank" rel="noopener">Colab ↗</a>
+    <a class="pill" href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Instruktion.pdf" target="_blank" rel="noopener">PDF ↗</a>
+    <span class="langs" role="group" aria-label="Språk / Language"><button type="button" data-setlang="sv">SV</button><button type="button" data-setlang="en">EN</button></span>
+  </div>
+</div>
+
+<main class="doc">
+
+<!-- ===================================================================== hero -->
+<article class="sheet first" id="start">
+  <div class="kicker"><span class="k"><span class="sv">FYSIK 1 · ML-LABB 3 · 3D-SAMMANFATTNING</span><span class="en">PHYSICS 1 · ML LAB 3 · 3D SUMMARY</span></span><span class="ver">December 2026</span></div>
+  <h1><span class="sv">Tyngdkraft, fjäderkraft och parameterskattning</span><span class="en">Gravity, spring force and parameter estimation</span></h1>
+  <p class="subtitle"><span class="sv">Från en boll och en fjäder till ultraljud och fallskydd i sjukvården</span><span class="en">From a ball and a spring to ultrasound and fall detection in healthcare</span></p>
+  <div class="grad" aria-hidden="true"></div>
+  <p class="attrib"><span class="sv">ML-labb och 3D-sammanfattning: Gabriel Danho · Alla siffror räknas fram med samma formler som i labbens anteckningsbok, med labbens exempeldata.</span><span class="en">ML lab and 3D summary: Gabriel Danho · Every number is calculated with the same formulas as in the lab's notebook, from the lab's example data.</span></p>
+  <p class="personal"><span class="sv">Du ser <b>era egna mätningar</b> från länken i anteckningsboken (<span data-v="whichPersonal"></span>). <a href="./">Visa labbens exempeldata</a></span><span class="en">You are looking at <b>your own measurements</b> from the link in the notebook (<span data-v="whichPersonal"></span>). <a href="./">Show the lab's example data</a></span></p>
+
+  <section class="box lab">
+    <h3 class="boxtitle"><span class="sv">Frågeställning</span><span class="en">Question</span></h3>
+    <p class="question"><span class="sv">Kan vi bestämma <var>g</var> och <var>k</var> ur brusiga mätdata – på samma sätt som en AI tränas?</span><span class="en">Can we determine <var>g</var> and <var>k</var> from noisy measurements – the same way an AI is trained?</span></p>
+  </section>
+
+  <figure class="fig">
+    <div class="stage" data-scene="throw" style="--ar:1.75;--arm:1.0"></div>
+    <figcaption><b><span class="sv">Figur 1.</span><span class="en">Figure 1.</span></b> <span class="sv">Rörelsesensorn skickar ut ultraljudspulser (blå) och lyssnar efter ekot (orange), 30 gånger per sekund. Grafen bakom ritar bollens läge i samma skala som verkligheten. Det orange bandet är tiden då bollen faller fritt.</span><span class="en">The motion sensor sends out ultrasound pulses (blue) and listens for the echo (orange), 30 times per second. The graph behind draws the ball's position at the same scale as in reality. The orange band is the time when the ball is in free fall.</span></figcaption>
+  </figure>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v"><var>g</var> = <span data-v="gv"></span> <small>m/s²</small></div><div class="l"><span class="sv">ur lutningen i <var>v</var>–<var>t</var>-grafen (A5)</span><span class="en">from the slope of the <var>v</var>–<var>t</var> graph (A5)</span></div></div>
+    <div class="kpi"><div class="v"><var>g</var> = <span data-v="gs"></span> <small>m/s²</small></div><div class="l"><span class="sv">ur parabeln i <var>s</var>–<var>t</var>-grafen (A5)</span><span class="en">from the parabola in the <var>s</var>–<var>t</var> graph (A5)</span></div></div>
+    <div class="kpi"><div class="v"><var>k</var> = <span data-v="k"></span> <small>N/m</small></div><div class="l"><span class="sv">fjäderkonstanten, tränad på <span data-v="ntrain"></span> punkter (B6)</span><span class="en">the spring constant, trained on <span data-v="ntrain"></span> points (B6)</span></div></div>
+    <div class="kpi ok"><div class="v"><span data-v="testfel"></span> <small>mm</small></div><div class="l"><span class="sv">testfel på data som modellen inte sett (B7)</span><span class="en">test error on data the model had not seen (B7)</span></div></div>
+  </div>
+  <p class="lead"><span class="sv">Svaret är ja. Tabellvärdet är 9,82 m/s², och skillnaden är <span data-v="gdiff"></span>. Fjäderns modell förutsade testdatan på <span data-v="testfel"></span> mm när. Att bestämma ett okänt tal i en modell ur data kallas parameterskattning, och det är precis det som händer när en maskininlärningsmodell tränas.</span><span class="en">The answer is yes. The table value is 9.82 m/s², and the difference is <span data-v="gdiff"></span>. The spring model predicted the test data to within <span data-v="testfel"></span> mm. Determining an unknown number in a model from data is called parameter estimation, and it is exactly what happens when a machine-learning model is trained.</span></p>
+</article>
+
+<!-- ===================================================================== A -->
+<article class="sheet" id="del-a">
+  <h2 class="sec"><span class="badge">A</span><span class="sv">Bollkastet: tre vägar till samma <var>g</var></span><span class="en">The throw: three roads to the same <var>g</var></span></h2>
+  <p class="from"><b><span class="sv">Labbens del A</span><span class="en">Part A of the lab</span></b></p>
+  <p><span class="sv">Först datarensning: <span data-v="nbad"></span> felmätningar plockades bort, och tiden <span data-v="interval"></span> valdes ut, då bollen flög fritt (<span data-v="nsel"></span> mätpunkter). Sedan fick datorn anpassa modellerna. I 3D blir kastet en enda kurva, och graferna ni ritade är dess skuggor på väggarna.</span><span class="en">First, data cleaning: <span data-v="nbad"></span> bad readings were removed and the time <span data-v="interval"></span> was selected, when the ball flew freely (<span data-v="nsel"></span> data points). Then the computer fitted the models. In 3D the throw becomes a single curve, and the graphs you drew are its shadows on the walls.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="graph3d" style="--ar:1.5;--arm:0.95"></div>
+    <figcaption><b><span class="sv">Figur 2.</span><span class="en">Figure 2.</span></b> <span class="sv">Kastet med tid, läge och hastighet på var sin axel. Bakväggen visar <var>s</var>–<var>t</var>-grafen (en parabel), golvet <var>v</var>–<var>t</var>-grafen (en rät linje) och sidoväggen läge mot hastighet, som också är en parabel eftersom rörelseenergi blir lägesenergi. Alla tre ger <var>g</var>.</span><span class="en">The throw with time, position and velocity on separate axes. The back wall shows the <var>s</var>–<var>t</var> graph (a parabola), the floor the <var>v</var>–<var>t</var> graph (a straight line) and the side wall position against velocity, which is also a parabola because kinetic energy turns into potential energy. All three give <var>g</var>.</span></figcaption>
+  </figure>
+  <section class="box disc">
+    <h3 class="boxtitle"><span class="sv">En modell blir aldrig bättre än sin data</span><span class="en">A model is never better than its data</span></h3>
+    <p><span class="sv">Tar man med bara 0,15 s extra i varje ände, när bollen fortfarande ligger i händerna, sjunker skattningen till <var>g</var> = <span data-v="gwide"></span> m/s². Samma sak gäller AI: en modell som tränas på dåligt rensad data lär sig fel saker.</span><span class="en">Including just 0.15 s more at each end, while the ball is still in the hands, makes the estimate drop to <var>g</var> = <span data-v="gwide"></span> m/s². The same holds for AI: a model trained on badly cleaned data learns the wrong things.</span></p>
+  </section>
+</article>
+
+<!-- ===================================================================== B -->
+<article class="sheet" id="del-b">
+  <h2 class="sec"><span class="badge">B</span><span class="sv">Fjädern: träna, testa och förutsäga</span><span class="en">The spring: train, test and predict</span></h2>
+  <p class="from"><b><span class="sv">Labbens del B</span><span class="en">Part B of the lab</span></b></p>
+  <figure class="fig">
+    <div class="stage" data-scene="spring" style="--ar:1.45;--arm:0.9"></div>
+    <figcaption><b><span class="sv">Figur 3.</span><span class="en">Figure 3.</span></b> <span class="sv">Fjädern i stativet med 50-grammasvikter och kartongskivan som sensorn mäter mot. Välj massa: för de uppmätta massorna hamnar skivan där ni mätte den, för 350 g och 400 g där modellen förutsäger.</span><span class="en">The spring in the stand with 50 g slotted masses and the card that the sensor measures against. Choose a mass: for the measured masses the card ends up where you measured it, for 350 g and 400 g where the model predicts.</span></figcaption>
+  </figure>
+  <p><span class="sv">Modellen <var>F</var> = <var>k</var> · Δ<var>l</var> tränades på <span data-v="ntrain"></span> mätpunkter. Testmassorna <span data-v="testm"></span> sparades. Gissningen <var>k</var> = 20 N/m gav förlusten <span data-v="Lg"></span> N², minimum <var>k</var> = <span data-v="k"></span> N/m gav <span data-v="Lmin"></span> N². På testdatan, som modellen aldrig sett, var felet i genomsnitt <span data-v="testfel"></span> mm.</span><span class="en">The model <var>F</var> = <var>k</var> · Δ<var>l</var> was trained on <span data-v="ntrain"></span> data points. The test masses <span data-v="testm"></span> were kept aside. The guess <var>k</var> = 20 N/m gave the loss <span data-v="Lg"></span> N², the minimum <var>k</var> = <span data-v="k"></span> N/m gave <span data-v="Lmin"></span> N². On the test data, which the model had never seen, the error was <span data-v="testfel"></span> mm on average.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="fdl" style="--ar:2.05;--arm:1.1"></div>
+    <figcaption><b><span class="sv">Figur 4.</span><span class="en">Figure 4.</span></b> <span class="sv">Vänster: träningsdata, testdata och modellens förutsägelser. Höger: förlustkurvan. Dra i reglaget: när linjen passar punkterna ligger kulan i botten av kurvan.</span><span class="en">Left: training data, test data and the model's predictions. Right: the loss curve. Move the slider: when the line fits the points, the ball sits at the bottom of the curve.</span></figcaption>
+  </figure>
+  <section class="box disc">
+    <h3 class="boxtitle"><span class="sv">Fråga B9: 2 kg i fjädern?</span><span class="en">Question B9: 2 kg on the spring?</span></h3>
+    <p><span class="sv">Modellen säger Δ<var>l</var> = <var>m</var> · <var>g</var> / <var>k</var> = <span data-v="dl2kg"></span> m. Men den tränades bara på 0–300 g, och en fjäder som dras för långt töjs permanent. Samma risk finns i AI: utanför sitt träningsområde kan en modell vara säker men fel.</span><span class="en">The model says Δ<var>l</var> = <var>m</var> · <var>g</var> / <var>k</var> = <span data-v="dl2kg"></span> m. But it was trained only on 0–300 g, and a spring stretched too far is permanently deformed. AI has the same risk: outside its training range a model can be confident but wrong.</span></p>
+  </section>
+</article>
+
+<!-- ===================================================================== C -->
+<article class="sheet" id="del-c">
+  <h2 class="sec"><span class="badge">C</span><span class="sv">Svängningen blir en spiral</span><span class="en">The oscillation becomes a spiral</span></h2>
+  <p class="from"><b><span class="sv">Labbens del C</span><span class="en">Part C of the lab</span></b></p>
+  <figure class="fig">
+    <div class="stage" data-scene="osc" style="--ar:1.8;--arm:1.05"></div>
+    <figcaption><b><span class="sv">Figur 5.</span><span class="en">Figure 5.</span></b> <span class="sv">Vikten svänger som i mätningen, och kurvan ritas samtidigt med tid, läge och hastighet på var sin axel. Spiralen krymper eftersom lite energi går förlorad i varje svängning.</span><span class="en">The mass oscillates as in the measurement, and the curve is drawn at the same time with time, position and velocity on separate axes. The spiral shrinks because a little energy is lost in every swing.</span></figcaption>
+  </figure>
+  <p><span class="sv">Mittläget blev <span data-v="medel"></span> m, nästan exakt där kartongskivan hängde stilla med 200 g i del B (<span data-v="l200"></span> m). En svängning tar <span data-v="T"></span> s.</span><span class="en">The centre came out at <span data-v="medel"></span> m, almost exactly where the card hung still with 200 g in part B (<span data-v="l200"></span> m). One oscillation takes <span data-v="T"></span> s.</span></p>
+</article>
+
+<!-- ===================================================================== application -->
+<article class="sheet" id="sjukvard" style="--lab:#7C5CD6">
+  <h2 class="sec"><span class="badge app"><span class="sv">Tillämpning</span><span class="en">Application</span></span><span class="sv">Samma fysik i sjukvården</span><span class="en">The same physics in healthcare</span></h2>
+  <h3 class="sub"><span class="sv">Ultraljud som känner hur styv vävnaden är</span><span class="en">Ultrasound that feels how stiff tissue is</span></h3>
+  <p><span class="sv">Rörelsesensorn är ett ekolod: den mäter tiden tills ekot kommer tillbaka, och avståndet blir <var>s</var> = <var>v</var> · <var>t</var> / 2. Ljudet går med ungefär 343 m/s i luft. Sjukvårdens ultraljud använder samma princip, men i mjuk vävnad går ljudet med ungefär 1540 m/s. Med elastografi kan ultraljudet dessutom mäta hur styv vävnaden är: hur mycket den ger efter för en knuff, precis som fjädern.</span><span class="en">The motion sensor is an echo sounder: it measures the time until the echo returns, and the distance is <var>s</var> = <var>v</var> · <var>t</var> / 2. Sound travels at about 343 m/s in air. Medical ultrasound uses the same principle, but in soft tissue sound travels at about 1540 m/s. With elastography the ultrasound can also measure how stiff the tissue is: how much it gives under a push, just like the spring.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="tissue" style="--ar:1.6;--arm:1.0"></div>
+    <figcaption><b><span class="sv">Figur 6.</span><span class="en">Figure 6.</span></b> <span class="sv">Proben trycker på vävnaden och skickar en skjuvvåg genom den. Framsidan visar töjningen när proben trycker: mjuk vävnad nära proben ger efter mycket (rött), den styva knölen nästan inte alls (blå fläck). Styvare vävnad ger snabbare skjuvvåg, och styvheten fås ur <var>E</var> = 3<var>ρ</var><var>c</var>².</span><span class="en">The probe presses on the tissue and sends a shear wave through it. The front shows the strain while the probe presses: soft tissue near the probe gives a lot (red), the stiff lump hardly at all (blue spot). Stiffer tissue gives a faster shear wave, and the stiffness follows from <var>E</var> = 3<var>ρ</var><var>c</var>².</span></figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card purple"><h4><span class="n">1</span><span class="sv">Er fjäder och en bit lever</span><span class="en">Your spring and a piece of liver</span></h4><p><span class="sv">En pelare av levervävnad, 1 cm² stor och 4 cm djup, fjädrar som en fjäder med <var>k</var> = <var>E</var> · <var>A</var> / <var>l</var>. En frisk lever (cirka 5 kPa) ger <var>k</var> ≈ 12,5 N/m, en lever med skrumplever (över 12,5 kPa) <var>k</var> ≳ 31 N/m. Er fjäder: <span data-v="k"></span> N/m.</span><span class="en">A column of liver tissue, 1 cm² wide and 4 cm deep, springs like a spring with <var>k</var> = <var>E</var> · <var>A</var> / <var>l</var>. A healthy liver (about 5 kPa) gives <var>k</var> ≈ 12.5 N/m, a cirrhotic liver (above 12.5 kPa) <var>k</var> ≳ 31 N/m. Your spring: <span data-v="k"></span> N/m.</span></p><p class="src">Mueller &amp; Sandrin, Hepatic Medicine 2 (2010) 49–67</p></div>
+    <div class="card purple"><h4><span class="n">2</span><span class="sv">Gränser ur data</span><span class="en">Thresholds from data</span></h4><p><span class="sv">Under 6 kPa räknas som normalt. 8 kPa och 12,5 kPa är allmänt använda gränser för avancerad fibros och skrumplever. Gränserna har tagits fram ur mätningar på många patienter som jämförts med vävnadsprov, och sedan prövats på nya patientgrupper: samma idé som tränings- och testdata i del B.</span><span class="en">Below 6 kPa counts as normal. 8 kPa and 12.5 kPa are widely used cut-offs for advanced fibrosis and cirrhosis. The cut-offs were found from measurements on many patients compared with tissue samples, and then tested on new groups of patients: the same idea as training and test data in part B.</span></p></div>
+  </div>
+
+  <h3 class="sub"><span class="sv">Klockor som märker när någon faller</span><span class="en">Watches that notice when someone falls</span></h3>
+  <p><span class="sv">En accelerometer mäter inte tyngdkraften direkt. I handen visar den 1 g, men i fritt fall visar den nästan 0 g: allt faller lika fort, även sensorn själv. Ur er mätning av bollen kan vi räkna ut vad en accelerometer i bollen hade visat: <span data-v="accFlight"></span> g under flygningen. Ett fall har samma mönster: en kort stund nära fritt fall, då värdet sjunker mot 0 g, sedan en kraftig stöt och därefter stillhet. Klockor och trygghetslarm med falldetektor letar efter det mönstret, ofta med maskininlärning som tränats på inspelningar av riktiga fall.</span><span class="en">An accelerometer does not measure gravity directly. In the hand it shows 1 g, but in free fall it shows almost 0 g: everything falls equally fast, the sensor included. From your measurement of the ball we can calculate what an accelerometer inside the ball would have shown: <span data-v="accFlight"></span> g during the flight. A fall has the same pattern: a short moment close to free fall, when the reading drops towards 0 g, then a strong jolt and then stillness. Watches and safety alarms with fall detection look for that pattern, often with machine learning trained on recordings of real falls.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="fall" style="--ar:2.0;--arm:1.1"></div>
+    <figcaption><b><span class="sv">Figur 7.</span><span class="en">Figure 7.</span></b> <span class="sv">Accelerometerns utslag i bollen, uträknat ur er lägesdata: grått i handen, blått i fritt fall, orange vid kast och fångst. Klockans skärm följer tiden.</span><span class="en">The accelerometer reading in the ball, calculated from your position data: grey in the hand, blue in free fall, orange at the throw and the catch. The watch screen follows the time.</span></figcaption>
+  </figure>
+</article>
+
+<!-- ===================================================================== AI -->
+<article class="sheet" id="ai" style="--lab:#2A74B8">
+  <h2 class="sec"><span class="badge ai">AI</span><span class="sv">Hur AI kan ge oss mer förståelse</span><span class="en">How AI can deepen our understanding</span></h2>
+  <h3 class="sub"><span class="sv">Datorn hittar ekvationen själv</span><span class="en">The computer finds the equation itself</span></h3>
+  <p><span class="sv">I del B gav vi datorn modellen och lät den hitta talet <var>k</var>. Men kan datorn hitta själva modellen? Vi gav en algoritm bara lägesdata från svängningen i del C och sex möjliga termer: 1, <var>x</var>, <var>v</var>, <var>x</var>², <var>x</var>·<var>v</var> och <var>x</var>³. Den prövade alla 63 kombinationer och valde den enklaste som förklarar datan nästan lika bra som den bästa.</span><span class="en">In part B we gave the computer the model and let it find the number <var>k</var>. But can the computer find the model itself? We gave an algorithm nothing but the position data from the oscillation in part C and six possible terms: 1, <var>x</var>, <var>v</var>, <var>x</var>², <var>x</var>·<var>v</var> and <var>x</var>³. It tried all 63 combinations and chose the simplest one that explains the data almost as well as the best.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="sindy" style="--ar:1.9;--arm:1.1"></div>
+    <figcaption><b><span class="sv">Figur 8.</span><span class="en">Figure 8.</span></b> <span class="sv">Vänster: hur mycket varje term bidrar. Termer som inte behövs sjunker bort. Höger: felet för den bästa ekvationen med 1, 2, … 6 termer. Efter tre termer blir det knappt bättre, så datorn stannar där.</span><span class="en">Left: how much each term contributes. Terms that are not needed sink away. Right: the error of the best equation with 1, 2, … 6 terms. After three terms it hardly gets better, so the computer stops there.</span></figcaption>
+  </figure>
+  <div class="formula" data-v="equation"></div>
+  <section class="box gold">
+    <h3 class="boxtitle"><span class="sv">Datorn hittade en massa som ingen vägde</span><span class="en">The computer found a mass nobody weighed</span></h3>
+    <p data-v="hiddenText"></p>
+  </section>
+  <div class="cards">
+    <div class="card"><h4><span class="n">1</span><span class="sv">Från parameter till lag</span><span class="en">From parameter to law</span></h4><p><span class="sv">Idén kommer från metoden SINDy, som kom 2016. Den har hittat rörelseekvationer för allt från svängande system till strömmande vätskor, ur mätdata. Det är ett steg från att skatta ett tal till att upptäcka en lag.</span><span class="en">The idea comes from the method SINDy, published in 2016. It has found equations of motion for everything from oscillators to flowing fluids, from measured data. It is a step from estimating a number to discovering a law.</span></p><p class="src">Brunton, Proctor &amp; Kutz, PNAS 113 (2016) 3932–3937</p></div>
+    <div class="card"><h4><span class="n">2</span><span class="sv">AI som följer fysikens lagar</span><span class="en">AI that obeys the laws of physics</span></h4><p><span class="sv">Fysikinformerade neurala nätverk (PINN) tränas så att de både passar mätdatan och följer kända lagar, som Hookes lag för vävnad. Forskare utvecklar dem för att räkna ut en karta över vävnadens styvhet ur mätningar av hur vävnaden deformeras, med målet att hitta tumörer.</span><span class="en">Physics-informed neural networks (PINNs) are trained to fit the data and obey known laws at the same time, such as Hooke's law for tissue. Researchers develop them to compute a map of tissue stiffness from measurements of how the tissue deforms, with the aim of finding tumours.</span></p><p class="src">Kamali et al. (2023), PubMed 36402297</p></div>
+    <div class="card"><h4><span class="n">3</span><span class="sv">Testdata räddar patienter</span><span class="en">Test data protects patients</span></h4><p><span class="sv">En AI som läser ultraljud måste prövas på patienter den aldrig sett, gärna från andra sjukhus, precis som testmassorna i B4. Annars vet vi inte om den har lärt sig sjukdomen eller bara sjukhusets maskin.</span><span class="en">An AI that reads ultrasound must be tested on patients it has never seen, preferably from other hospitals, just like the test masses in B4. Otherwise we do not know whether it has learned the disease or just the hospital's machine.</span></p></div>
+    <div class="card"><h4><span class="n">4</span><span class="sv">Sensorer överallt, fysik i botten</span><span class="en">Sensors everywhere, physics underneath</span></h4><p><span class="sv">Fallskydd, stegräknare och ultraljud bygger på samma fysik som labben: <var>v</var> = <var>s</var>/<var>t</var>, <var>F</var> = <var>m</var>·<var>a</var> och Hookes lag. AI tolkar signalerna, men det är fysiken som gör att vi förstår vad de betyder.</span><span class="en">Fall detection, step counters and ultrasound rest on the same physics as the lab: <var>v</var> = <var>s</var>/<var>t</var>, <var>F</var> = <var>m</var>·<var>a</var> and Hooke's law. AI interprets the signals, but physics is what lets us understand what they mean.</span></p></div>
+  </div>
+
+  <h3 class="sub"><span class="sv">Fysik och maskininlärning: samma begrepp, olika ord</span><span class="en">Physics and machine learning: same ideas, different words</span></h3>
+  <div class="gloss">
+    <div class="h"><span class="sv">I LABBEN</span><span class="en">IN THE LAB</span></div><div class="h"></div><div class="h"><span class="sv">I MASKININLÄRNING</span><span class="en">IN MACHINE LEARNING</span></div>
+    <div><span class="sv">parameterskattning</span><span class="en">parameter estimation</span></div><div class="arrow">↔</div><div class="r"><span class="sv">träning</span><span class="en">training</span></div>
+    <div><var>g</var>, <var>k</var></div><div class="arrow">↔</div><div class="r"><span class="sv">parametrar (vikter)</span><span class="en">parameters (weights)</span></div>
+    <div><span class="sv">medelkvadratfelet</span><span class="en">mean squared error</span></div><div class="arrow">↔</div><div class="r"><span class="sv">förlust (MSE)</span><span class="en">loss (MSE)</span></div>
+    <div><span class="sv">välja tiden då bollen flyger</span><span class="en">choosing the time when the ball flies</span></div><div class="arrow">↔</div><div class="r"><span class="sv">datarensning</span><span class="en">data cleaning</span></div>
+    <div><span class="sv">träningsdata och testdata</span><span class="en">training data and test data</span></div><div class="arrow">↔</div><div class="r"><span class="sv">träningsdata och testdata</span><span class="en">training data and test data</span></div>
+    <div><span class="sv">2 kg i fjädern</span><span class="en">2 kg on the spring</span></div><div class="arrow">↔</div><div class="r"><span class="sv">utanför träningsområdet</span><span class="en">out of distribution</span></div>
+    <div><span class="sv">hitta modellen själv</span><span class="en">finding the model itself</span></div><div class="arrow">↔</div><div class="r"><span class="sv">ekvationsupptäckt (SINDy)</span><span class="en">equation discovery (SINDy)</span></div>
+  </div>
+
+  <h3 class="sub"><span class="sv">Källor</span><span class="en">Sources</span></h3>
+  <ul class="refs">
+    <li>S. L. Brunton, J. L. Proctor, J. N. Kutz: Discovering governing equations from data by sparse identification of nonlinear dynamical systems. <i>PNAS</i> 113 (2016) 3932–3937.</li>
+    <li>S. Mueller, L. Sandrin: Liver stiffness: a novel parameter for the diagnosis of liver disease. <i>Hepatic Medicine</i> 2 (2010) 49–67.</li>
+    <li>A. Kamali <span class="sv">m.fl.</span><span class="en">et al.</span>: Elasticity imaging using physics-informed neural networks: Spatial discovery of elastic modulus and Poisson's ratio (2023). PubMed 36402297.</li>
+    <li><span class="sv">Accelerometerbaserad falldetektering med maskininlärning, tränad och testad på riktiga fall:</span><span class="en">Accelerometer-based fall detection with machine learning, trained and tested on real-world falls:</span> <i>Sensors</i> 20 (2020) 6479.</li>
+    <li><span class="sv">Skjuvvågselastografi, <var>E</var> = 3<var>ρ</var><var>c</var>², och ljudets fart i mjuk vävnad (cirka 1540 m/s):</span><span class="en">Shear-wave elastography, <var>E</var> = 3<var>ρ</var><var>c</var>², and the speed of sound in soft tissue (about 1540 m/s):</span> A. Nowicki, K. Dobruch-Sobczak, <i>Introduction to tissue shear wave elastography</i>, IPPT PAN.</li>
+  </ul>
+</article>
+
+</main>
+<p class="colophon"><span class="sv">ML-labb 3 och 3D-sammanfattning: Gabriel Danho, legitimerad lärare i fysik, matematik och AI · 3D-grafik: three.js</span><span class="en">ML lab 3 and 3D summary: Gabriel Danho, licensed teacher of physics, mathematics and AI · 3D graphics: three.js</span><br><a href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary"><span class="sv">Alla labbar på GitHub</span><span class="en">All labs on GitHub</span></a> · <a href="../ml-labb-1-pi-3d/"><span class="sv">ML-labb 1 i 3D</span><span class="en">ML lab 1 in 3D</span></a></p>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

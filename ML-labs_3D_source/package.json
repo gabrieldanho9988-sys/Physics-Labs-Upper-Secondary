@@ -1,0 +1,14 @@
+{
+  "name": "ml-labs-3d-summaries",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D summaries of ML-labb 1 (How accurate is pi?) and ML-labb 3 (Gravity, spring force and parameter estimation)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}

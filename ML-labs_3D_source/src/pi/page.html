@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML-labb 1: Hur exakt är π? – 3D-sammanfattning</title>
+<meta name="title-sv" content="ML-labb 1: Hur exakt är π? – 3D-sammanfattning">
+<meta name="title-en" content="ML lab 1: How accurate is π? – 3D summary">
+<meta name="description" content="Interaktiv 3D-sammanfattning av ML-labb 1 (Fysik 1): mätning, osäkerhet och den första modellen – och hur samma matematik hjälper en självkörande bil att veta var den är. Gabriel Danho, 2026.">
+<meta name="author" content="Gabriel Danho">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/">
+<meta property="og:title" content="ML-labb 1: Hur exakt är π? – 3D-sammanfattning">
+<meta property="og:description" content="Fysik och maskininlärning i 3D: varje föremål rullar ett varv, felsumman blir en dal, och en självkörande bil räknar hjulvarv med C = π·d.">
+<meta property="og:locale" content="sv_SE">
+<!-- 3D graphics: three.js (MIT License). Fonts: Fira Sans and Fira Math (SIL Open Font License 1.1), embedded as subsets. -->
+<style>
+/*FONTS*/
+/*CSS*/
+:root { --lab: #15605A; --labsoft: #E4F1EF; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-title"><b>ML-labb 1 · <span class="sv">Hur exakt är π?</span><span class="en">How accurate is π?</span></b><span class="tb-dot">·</span><span class="sv">3D-sammanfattning</span><span class="en">3D summary</span></div>
+  <p class="tb-hint"><span class="sv">Dra i figurerna för att vrida dem.</span><span class="en">Drag the figures to rotate them.</span></p>
+  <div class="tb-links">
+    <a class="pill" href="https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb" target="_blank" rel="noopener">Colab ↗</a>
+    <a class="pill" href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Elevinstruktion.pdf" target="_blank" rel="noopener">PDF ↗</a>
+    <span class="langs" role="group" aria-label="Språk / Language"><button type="button" data-setlang="sv">SV</button><button type="button" data-setlang="en">EN</button></span>
+  </div>
+</div>
+
+<main class="doc">
+
+<!-- ===================================================================== hero -->
+<article class="sheet first" id="start">
+  <div class="kicker"><span class="k"><span class="sv">FYSIK 1 · ML-LABB 1 · 3D-SAMMANFATTNING</span><span class="en">PHYSICS 1 · ML LAB 1 · 3D SUMMARY</span></span><span class="ver"><span class="sv">December 2026</span><span class="en">December 2026</span></span></div>
+  <h1><span class="sv">Hur exakt är π?</span><span class="en">How accurate is π?</span></h1>
+  <p class="subtitle"><span class="sv">Mätning, osäkerhet och den första modellen – och samma matematik i en självkörande bil</span><span class="en">Measurement, uncertainty and the first model – and the same mathematics in a self-driving car</span></p>
+  <div class="grad" aria-hidden="true"></div>
+  <p class="attrib"><span class="sv">ML-labb och 3D-sammanfattning: Gabriel Danho · Alla siffror räknas fram med samma formler som i labbens anteckningsbok.</span><span class="en">ML lab and 3D summary: Gabriel Danho · Every number is calculated with the same formulas as in the lab's notebook.</span></p>
+  <p class="personal"><span class="sv">Du ser <b>era egna mätningar</b> från länken i anteckningsboken. <a href="./">Visa labbens exempeldata</a></span><span class="en">You are looking at <b>your own measurements</b> from the link in the notebook. <a href="./">Show the lab's example data</a></span></p>
+
+  <section class="box lab">
+    <h3 class="boxtitle"><span class="sv">Frågeställning</span><span class="en">Question</span></h3>
+    <p class="question"><span class="sv">Kan vi hitta π enbart ur våra egna mätningar – utan att veta vad π är?</span><span class="en">Can we find π from our own measurements alone – without knowing what π is?</span></p>
+  </section>
+
+  <figure class="fig">
+    <div class="stage" data-scene="roll" style="--ar:1.75;--arm:1.05"></div>
+    <figcaption><b><span class="sv">Figur 1.</span><span class="en">Figure 1.</span></b> <span class="sv">Varje föremål rullar exakt ett varv. Sträckan det rullar är omkretsen <var>C</var>. Spåret är delat i bitar som är lika långa som diametern <var>d</var> (den blå stången): det blir alltid tre bitar och lite till – den gula biten.</span><span class="en">Every object rolls exactly one turn. The distance it rolls is the circumference <var>C</var>. The track is divided into pieces as long as the diameter <var>d</var> (the blue rod): there are always three pieces and a little more – the yellow piece.</span></figcaption>
+  </figure>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v"><var>k</var> = <span data-v="kres"></span></div><div class="l"><span class="sv">vårt värde på π, med osäkerhet (Del 7)</span><span class="en">our value of π, with its uncertainty (part 7)</span></div></div>
+    <div class="kpi"><div class="v" data-v="devp"></div><div class="l"><span class="sv">avvikelse från π = 3,14159… (Del 6)</span><span class="en">deviation from π = 3.14159… (part 6)</span></div></div>
+    <div class="kpi"><div class="v"><span data-v="s"></span> <small>cm</small></div><div class="l"><span class="sv">typisk avvikelse per mätning (Del 7)</span><span class="en">typical error per measurement (part 7)</span></div></div>
+    <div class="kpi ok" data-v="insideCard"></div>
+  </div>
+  <p class="lead"><span class="sv">Svaret är ja. Ni mätte <span data-v="n"></span> runda föremål, skrev en modell med en okänd parameter, <var>C</var> = <var>k</var> · <var>d</var>, och lät datorn leta upp det <var>k</var> som ger minst fel. Det blev <var>k</var> = <span data-v="k4"></span>. Det är precis så en maskininlärningsmodell tränas.</span><span class="en">The answer is yes. You measured <span data-v="n"></span> round objects, wrote a model with one unknown parameter, <var>C</var> = <var>k</var> · <var>d</var>, and let the computer find the <var>k</var> with the smallest error. It came out as <var>k</var> = <span data-v="k4"></span>. That is exactly how a machine-learning model is trained.</span></p>
+</article>
+
+<!-- ===================================================================== 1 data -->
+<article class="sheet" id="data">
+  <h2 class="sec"><span class="badge">1</span><span class="sv">Mätdata: varje föremål röstar på π</span><span class="en">The data: every object votes for π</span></h2>
+  <p class="from"><b><span class="sv">Labbens Del 1–2</span><span class="en">Parts 1–2 of the lab</span></b></p>
+  <p><span class="sv">Varje föremål ger sitt eget värde på kvoten <var>C</var>/<var>d</var>. Minsta kvadratmetoden väger ihop dem, men inte lika mycket: varje föremål väger lika mycket som <var>d</var>². De tre största föremålen bestämmer tillsammans <b><span data-v="top3"></span></b> av svaret.</span><span class="en">Every object gives its own value of the ratio <var>C</var>/<var>d</var>. Least squares combines them, but not equally: each object weighs as much as <var>d</var>². Together the three largest objects decide <b><span data-v="top3"></span></b> of the answer.</span></p>
+  <div class="tablewrap"><table class="rtable" id="datatable"></table></div>
+  <figure class="fig">
+    <div class="stage" data-scene="balance" style="--ar:2.0;--arm:1.45"></div>
+    <figcaption><b><span class="sv">Figur 2.</span><span class="en">Figure 2.</span></b> <span class="sv">Varje föremål är en vikt som står på sitt eget värde av <var>C</var>/<var>d</var>. Vikten är proportionell mot <var>d</var>². Brädan balanserar exakt i det <var>k</var> som minsta kvadratmetoden ger. Prova lika vikter, eller ta bort det största föremålet.</span><span class="en">Every object is a weight standing at its own value of <var>C</var>/<var>d</var>. The weight is proportional to <var>d</var>². The board balances exactly at the <var>k</var> that least squares gives. Try equal weights, or remove the largest object.</span></figcaption>
+  </figure>
+  <div class="formula"><var>k</var> = <span class="frac"><span>Σ <var>d</var>·<var>C</var></span><span>Σ <var>d</var>²</span></span> = Σ <span class="frac"><span><var>d</var>²</span><span>Σ <var>d</var>²</span></span> · <span class="frac"><span><var>C</var></span><span><var>d</var></span></span></div>
+  <section class="box disc">
+    <h3 class="boxtitle"><span class="sv">Varför väger de stora föremålen mest?</span><span class="en">Why do the large objects weigh the most?</span></h3>
+    <p><span class="sv">Ett fel i <var>k</var> syns mest hos ett stort föremål, eftersom modellen säger <var>C</var> = <var>k</var> · <var>d</var>. Därför drar de stora föremålen hårdast i linjen. Med lika vikter hade svaret blivit medelvärdet av kvoterna, <span data-v="meanRatio"></span>. Utan det största föremålet (<span data-v="largest"></span>) blir <var>k</var> = <span data-v="kUtan"></span>, jämför Del 9, fråga 6.</span><span class="en">An error in <var>k</var> shows most for a large object, because the model says <var>C</var> = <var>k</var> · <var>d</var>. That is why the large objects pull hardest on the line. With equal weights the answer would have been the mean of the ratios, <span data-v="meanRatio"></span>. Without the largest object (<span data-v="largest"></span>), <var>k</var> = <span data-v="kUtan"></span>; compare part 9, question 6.</span></p>
+  </section>
+</article>
+
+<!-- ===================================================================== 2 model -->
+<article class="sheet" id="modell">
+  <h2 class="sec"><span class="badge">2</span><span class="sv">Modellen, felen och felsumman</span><span class="en">The model, the errors and the loss</span></h2>
+  <p class="from"><b><span class="sv">Labbens Del 3</span><span class="en">Part 3 of the lab</span></b></p>
+  <p><span class="sv">Felet för ett föremål är skillnaden mellan uppmätt och förutsagd omkrets. Felsumman <var>L</var>(<var>k</var>) är summan av felen i kvadrat. I figuren är varje röd kvadrat bokstavligen ett fel i kvadrat: arean är felet gånger felet. Dra i reglaget och se kvadraterna krympa när linjen närmar sig punkterna.</span><span class="en">The error for an object is the difference between the measured and the predicted circumference. The loss <var>L</var>(<var>k</var>) is the sum of the squared errors. In the figure every red square is literally a squared error: its area is the error times the error. Move the slider and watch the squares shrink as the line approaches the points.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="fit" style="--ar:1.55;--arm:1.0"></div>
+    <figcaption><b><span class="sv">Figur 3.</span><span class="en">Figure 3.</span></b> <span class="sv">Mätpunkterna, modellen <var>C</var> = <var>k</var> · <var>d</var> (röd) och felen. Gissningen <var>k</var> = 3,0 ger felsumman <span data-v="felsumma"></span> cm², den bästa linjen ger <span data-v="Lmin"></span> cm².</span><span class="en">The measured points, the model <var>C</var> = <var>k</var> · <var>d</var> (red) and the errors. The guess <var>k</var> = 3.0 gives the loss <span data-v="felsumma"></span> cm², the best line gives <span data-v="Lmin"></span> cm².</span></figcaption>
+  </figure>
+</article>
+
+<!-- ===================================================================== 3 valley -->
+<article class="sheet" id="dalen">
+  <h2 class="sec"><span class="badge">3</span><span class="sv">Dalen: datorn letar upp botten</span><span class="en">The valley: the computer finds the bottom</span></h2>
+  <p class="from"><b><span class="sv">Labbens Del 4–5 och 3D-extra</span><span class="en">Parts 4–5 of the lab and the 3D extra</span></b></p>
+  <p><span class="sv">Datorn testade 1301 värden på <var>k</var> mellan 2,5 och 3,8. Minst felsumma gav <var>k</var> = <span data-v="kbast"></span>. Den exakta formeln (minsta kvadratmetoden) ger <var>k</var> = <span data-v="k4"></span>. Ger vi modellen en parameter till, <var>C</var> = <var>k</var> · <var>d</var> + <var>m</var>, blir dalen en skål. Dess botten ligger vid <var>k</var> = <span data-v="k2"></span> och <var>m</var> = <span data-v="m2"></span> cm.</span><span class="en">The computer tested 1301 values of <var>k</var> between 2.5 and 3.8. The smallest loss came at <var>k</var> = <span data-v="kbast"></span>. The exact formula (least squares) gives <var>k</var> = <span data-v="k4"></span>. If we give the model one more parameter, <var>C</var> = <var>k</var> · <var>d</var> + <var>m</var>, the valley becomes a bowl. Its bottom is at <var>k</var> = <span data-v="k2"></span> and <var>m</var> = <span data-v="m2"></span> cm.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="bowl" style="--ar:1.45;--arm:0.95"></div>
+    <figcaption><b><span class="sv">Figur 4.</span><span class="en">Figure 4.</span></b> <span class="sv">Felsumman <var>L</var>(<var>k</var>, <var>m</var>). Den mörkblå kurvan är dalen från Del 4, där <var>m</var> = 0. Den orange kulan tar små steg nedför (<i>gradient descent</i>), så som ett neuralt nät tränas.</span><span class="en">The loss <var>L</var>(<var>k</var>, <var>m</var>). The dark blue curve is the valley from part 4, where <var>m</var> = 0. The orange ball takes small steps downhill (<i>gradient descent</i>), the way a neural network is trained.</span></figcaption>
+  </figure>
+  <section class="box disc">
+    <h3 class="boxtitle"><span class="sv">Är <var>m</var> verkligen noll?</span><span class="en">Is <var>m</var> really zero?</span></h3>
+    <p><span class="sv">Ett föremål utan diameter har ingen omkrets, så linjen ska gå genom origo. Osäkerheten i <var>m</var> är ±<span data-v="seM"></span> cm, så <var>m</var> = <span data-v="m2"></span> cm är förenligt med noll. Ett tydligt <var>m</var> skilt från noll hade avslöjat ett systematiskt fel, till exempel ett tjockt måttband: det mäter omkretsen på en lite större cirkel.</span><span class="en">An object with no diameter has no circumference, so the line should pass through the origin. The uncertainty in <var>m</var> is ±<span data-v="seM"></span> cm, so <var>m</var> = <span data-v="m2"></span> cm is consistent with zero. A clear non-zero <var>m</var> would have revealed a systematic error, for example a thick tape measure: it measures the circumference of a slightly larger circle.</span></p>
+  </section>
+</article>
+
+<!-- ===================================================================== 4 accuracy -->
+<article class="sheet" id="noggrannhet">
+  <h2 class="sec"><span class="badge">4</span><span class="sv">Noggrannhet, osäkerhet och precision</span><span class="en">Accuracy, uncertainty and precision</span></h2>
+  <p class="from"><b><span class="sv">Labbens Del 6–8</span><span class="en">Parts 6–8 of the lab</span></b></p>
+  <p><span class="sv">Vårt <var>k</var> avviker <span data-v="dev"></span> från π (<span data-v="devp"></span>). Residualerna, det modellen inte förklarar, är i genomsnitt <span data-v="s"></span> cm. Det ger <var>k</var> = <span data-v="kres"></span>, alltså intervallet <span data-v="interval"></span>. <span data-v="insideText"></span></span><span class="en">Our <var>k</var> deviates by <span data-v="dev"></span> from π (<span data-v="devp"></span>). The residuals, what the model does not explain, are <span data-v="s"></span> cm on average. That gives <var>k</var> = <span data-v="kres"></span>, the interval <span data-v="interval"></span>. <span data-v="insideText"></span></span></p>
+  <p class="small muted"><span class="sv">Residualer (cm):</span><span class="en">Residuals (cm):</span> <span class="num" data-v="residuals"></span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="ruler" style="--ar:2.0;--arm:1.45"></div>
+    <figcaption><b><span class="sv">Figur 5.</span><span class="en">Figure 5.</span></b> <span class="sv">Vårt <var>k</var> med sin osäkerhet (grönt band), π (gul flagga) och klassens <span data-v="nklass"></span> grupper (pilar). Den röda pilen är klassens medelvärde och det röda bandet spridningen.</span><span class="en">Our <var>k</var> with its uncertainty (green band), π (yellow flag) and the class's <span data-v="nklass"></span> groups (darts). The red dart is the class mean and the red band the spread.</span></figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card teal"><h4><span class="sv">Noggrannhet</span><span class="en">Accuracy</span></h4><p data-v="accText"></p></div>
+    <div class="card teal"><h4><span class="sv">Precision</span><span class="en">Precision</span></h4><p data-v="precText"></p></div>
+  </div>
+</article>
+
+<!-- ===================================================================== application -->
+<article class="sheet" id="tillampning" style="--lab:#7C5CD6">
+  <h2 class="sec"><span class="badge app"><span class="sv">Tillämpning</span><span class="en">Application</span></span><span class="sv">Så vet en självkörande bil var den är</span><span class="en">How a self-driving car knows where it is</span></h2>
+  <p class="lead"><span class="sv">En självkörande bil behöver veta var den är på ungefär 10 cm när, och vanlig GPS kan vara flera meter fel. En av bilens ledtrådar är därför hjulen. Varje hjulvarv flyttar bilen lika långt som hjulets omkrets: <var>s</var> = <var>N</var> · π · <var>d</var>. Det kallas hjulodometri.</span><span class="en">A self-driving car needs to know where it is to within about 10 cm, and ordinary GPS can be several metres off. One of the car's clues is therefore its wheels. Every turn of a wheel moves the car as far as the wheel's circumference: <var>s</var> = <var>N</var> · π · <var>d</var>. This is called wheel odometry.</span></p>
+  <figure class="fig">
+    <div class="stage" data-scene="car" style="--ar:1.8;--arm:1.05"></div>
+    <figcaption><b><span class="sv">Figur 6.</span><span class="en">Figure 6.</span></b> <span class="sv">Bilen kör (snabbspolat) och räknar hjulvarv. Den lila bilen visar var bilen tror att den är. Ändra däckets diameter, räkna med ert <var>k</var>, eller låt bilen kalibrera sig mot skyltarna, vars lägen finns i dess karta.</span><span class="en">The car drives (fast-forwarded) and counts wheel turns. The purple car shows where the car thinks it is. Change the tyre diameter, use your <var>k</var>, or let the car calibrate itself on the signs, whose positions are in its map.</span></figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card purple"><h4><span class="n">1</span><span class="sv">Samma modell som i labben</span><span class="en">The same model as in the lab</span></h4><p><span class="sv">Bilen jämför antalet hjulvarv <var>N</var> med sträckor den känner säkert, till exempel avståndet mellan två skyltar i kartan. Modellen <var>s</var> = <var>C</var> · <var>N</var> har en parameter, precis som <var>C</var> = <var>k</var> · <var>d</var>, och skattas med minsta kvadratmetoden: <var>C</var> = Σ<var>N</var>·<var>s</var> / Σ<var>N</var>².</span><span class="en">The car compares the number of wheel turns <var>N</var> with distances it knows for certain, for example the distance between two signs in its map. The model <var>s</var> = <var>C</var> · <var>N</var> has one parameter, just like <var>C</var> = <var>k</var> · <var>d</var>, and is estimated by least squares: <var>C</var> = Σ<var>N</var>·<var>s</var> / Σ<var>N</var>².</span></p></div>
+    <div class="card purple"><h4><span class="n">2</span><span class="sv">Ett litet fel växer med sträckan</span><span class="en">A small error grows with distance</span></h4><p><span class="sv">Om bilen räknade med ert <var>k</var> = <span data-v="k4"></span> i stället för π skulle den efter 1 km vara <b><span data-v="odo"></span> m</b> fel. Ett slitet däck kan ha upp till ungefär 2 % mindre diameter än ett nytt: det ger cirka 20 m fel per kilometer.</span><span class="en">If the car used your <var>k</var> = <span data-v="k4"></span> instead of π, it would be <b><span data-v="odo"></span> m</b> off after 1 km. A worn tyre can have a diameter up to about 2 % smaller than a new one: that gives about 20 m of error per kilometre.</span></p></div>
+    <div class="card purple"><h4><span class="n">3</span><span class="sv">Residualerna avslöjar ett däck med för lågt tryck</span><span class="en">The residuals reveal an under-inflated tyre</span></h4><p><span class="sv">Ett däck med för lågt tryck får mindre rullradie och snurrar därför lite fortare än de andra. Bilar utan trycksensorer i däcken jämför hjulens varvtal och varnar när ett hjul avviker. Det är samma idé som i Del 7: ett mönster i felen avslöjar ett systematiskt fel.</span><span class="en">A tyre with too little pressure gets a smaller rolling radius and therefore turns slightly faster than the others. Cars without pressure sensors in the tyres compare the wheel speeds and warn when one wheel stands out. It is the same idea as in part 7: a pattern in the errors reveals a systematic error.</span></p></div>
+    <div class="card purple"><h4><span class="n">4</span><span class="sv">Osäkerheten styr vad bilen litar på</span><span class="en">The uncertainty decides what the car trusts</span></h4><p><span class="sv">Bilen väger ihop hjulen, GPS, kameror och lidar. Varje sensor får väga mer ju mindre dess osäkerhet är. Därför är <var>k</var> ± osäkerhet lika viktigt som <var>k</var> självt.</span><span class="en">The car combines the wheels, GPS, cameras and lidar. Each sensor counts for more the smaller its uncertainty is. That is why <var>k</var> ± uncertainty matters as much as <var>k</var> itself.</span></p></div>
+  </div>
+</article>
+
+<!-- ===================================================================== AI -->
+<article class="sheet" id="ai" style="--lab:#2A74B8">
+  <h2 class="sec"><span class="badge ai">AI</span><span class="sv">Hur AI kan ge oss mer förståelse</span><span class="en">How AI can deepen our understanding</span></h2>
+  <figure class="fig">
+    <div class="stage" data-scene="grow" style="--ar:2.3;--arm:0.62"></div>
+    <figcaption><b><span class="sv">Figur 7.</span><span class="en">Figure 7.</span></b> <span class="sv">Med en parameter är felsumman en kurva, med två en skål. Ett neuralt nät har miljontals parametrar. Landskapet går inte att rita, och det kan ha många dalar, men datorn gör samma sak: tar små steg nedför.</span><span class="en">With one parameter the loss is a curve, with two a bowl. A neural network has millions of parameters. The landscape cannot be drawn, and it can have many valleys, but the computer does the same thing: it takes small steps downhill.</span></figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card"><h4><span class="n">1</span><span class="sv">Samma loop i all AI</span><span class="en">The same loop in all AI</span></h4><p><span class="sv">Modell → felsumma → leta upp botten. Det ni gjorde med en parameter är samma sak som när bilens kamera lär sig känna igen fotgängare, fast med miljontals parametrar och bilder.</span><span class="en">Model → loss → find the bottom. What you did with one parameter is the same thing that happens when the car's camera learns to recognise pedestrians, only with millions of parameters and images.</span></p></div>
+    <div class="card"><h4><span class="n">2</span><span class="sv">AI som vet hur säker den är</span><span class="en">AI that knows how sure it is</span></h4><p><span class="sv">Ett svar utan osäkerhet är farligt i trafiken. Därför forskar man om AI-modeller som anger sitt svar som ”värde ± osäkerhet”, precis som ni gjorde i Del 7.</span><span class="en">An answer without an uncertainty is dangerous in traffic. That is why researchers work on AI models that give their answer as “value ± uncertainty”, just as you did in part 7.</span></p></div>
+    <div class="card"><h4><span class="n">3</span><span class="sv">AI som hittar formeln själv</span><span class="en">AI that finds the formula itself</span></h4><p><span class="sv">Symbolisk regression letar inte bara efter talet <var>k</var> utan efter själva formeln. Metoden AI Feynman fick bara tabeller med siffror och hittade alla 100 ekvationer i en samling ur Feynmans fysikföreläsningar. Med er tabell skulle en sådan metod kunna föreslå <var>C</var> ≈ <span data-v="kdec2"></span> · <var>d</var> utan att känna till π.</span><span class="en">Symbolic regression looks not only for the number <var>k</var> but for the formula itself. The method AI Feynman was given nothing but tables of numbers and found all 100 equations in a collection from Feynman's physics lectures. Given your table, such a method could propose <var>C</var> ≈ <span data-v="kdec2"></span> · <var>d</var> without knowing about π.</span></p><p class="src">Udrescu &amp; Tegmark, Science Advances 6, eaay2631 (2020)</p></div>
+    <div class="card"><h4><span class="n">4</span><span class="sv">Felen är ofta det mest intressanta</span><span class="en">The errors are often the most interesting part</span></h4><p><span class="sv">Det modellen inte förklarar, residualerna, kan avslöja något nytt: ett trasigt däck, en sensor som glider, eller ett fenomen ingen har sett. AI kan söka igenom miljontals mätningar efter sådana mönster.</span><span class="en">What the model does not explain, the residuals, can reveal something new: a faulty tyre, a drifting sensor, or a phenomenon nobody has seen. AI can search millions of measurements for such patterns.</span></p></div>
+  </div>
+
+  <h3 class="sub"><span class="sv">Fysik och maskininlärning: samma begrepp, olika ord</span><span class="en">Physics and machine learning: same ideas, different words</span></h3>
+  <div class="gloss">
+    <div class="h"><span class="sv">I LABBEN</span><span class="en">IN THE LAB</span></div><div class="h"></div><div class="h"><span class="sv">I MASKININLÄRNING</span><span class="en">IN MACHINE LEARNING</span></div>
+    <div><span class="sv">modellen <var>C</var> = <var>k</var> · <var>d</var></span><span class="en">the model <var>C</var> = <var>k</var> · <var>d</var></span></div><div class="arrow">↔</div><div class="r"><span class="sv">modell</span><span class="en">model</span></div>
+    <div><span class="sv">talet <var>k</var></span><span class="en">the number <var>k</var></span></div><div class="arrow">↔</div><div class="r"><span class="sv">parameter (vikt)</span><span class="en">parameter (weight)</span></div>
+    <div><span class="sv">felsumman <var>L</var>(<var>k</var>)</span><span class="en">the loss <var>L</var>(<var>k</var>)</span></div><div class="arrow">↔</div><div class="r"><span class="sv">förlustfunktion</span><span class="en">loss function</span></div>
+    <div><span class="sv">leta upp botten av dalen</span><span class="en">find the bottom of the valley</span></div><div class="arrow">↔</div><div class="r"><span class="sv">träning</span><span class="en">training</span></div>
+    <div><span class="sv">små steg nedför</span><span class="en">small steps downhill</span></div><div class="arrow">↔</div><div class="r">gradient descent</div>
+    <div><span class="sv">noggrannhet</span><span class="en">accuracy</span></div><div class="arrow">↔</div><div class="r">bias</div>
+    <div>precision</div><div class="arrow">↔</div><div class="r"><span class="sv">varians</span><span class="en">variance</span></div>
+    <div><span class="sv">mätosäkerhet</span><span class="en">measurement uncertainty</span></div><div class="arrow">↔</div><div class="r"><span class="sv">osäkerhet i modellen</span><span class="en">model uncertainty</span></div>
+  </div>
+
+  <h3 class="sub"><span class="sv">Källor</span><span class="en">Sources</span></h3>
+  <ul class="refs">
+    <li>S.-M. Udrescu, M. Tegmark: AI Feynman: A physics-inspired method for symbolic regression. <i>Science Advances</i> 6, eaay2631 (2020).</li>
+    <li><span class="sv">Lokalisering på cirka 10 cm för självkörande bilar och GPS-noggrannhet: patentbeskrivningar US 10 591 304 och US 11 410 074 (USPTO).</span><span class="en">Localisation to about 10 cm for self-driving cars and GPS accuracy: patent descriptions US 10,591,304 and US 11,410,074 (USPTO).</span></li>
+    <li><span class="sv">Indirekt däcktrycksövervakning med hjulens varvtal: patentbeskrivningar US 10 166 824 och US 11 007 827 (USPTO).</span><span class="en">Indirect tyre-pressure monitoring from wheel speeds: patent descriptions US 10,166,824 and US 11,007,827 (USPTO).</span></li>
+  </ul>
+</article>
+
+</main>
+<p class="colophon"><span class="sv">ML-labb 1 och 3D-sammanfattning: Gabriel Danho, legitimerad lärare i fysik, matematik och AI · 3D-grafik: three.js</span><span class="en">ML lab 1 and 3D summary: Gabriel Danho, licensed teacher of physics, mathematics and AI · 3D graphics: three.js</span><br><a href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary"><span class="sv">Alla labbar på GitHub</span><span class="en">All labs on GitHub</span></a> · <a href="../ml-labb-3-tyngdkraft-fjaderkraft-3d/"><span class="sv">ML-labb 3 i 3D</span><span class="en">ML lab 3 in 3D</span></a></p>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

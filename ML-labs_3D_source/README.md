@@ -1,0 +1,46 @@
+# ML labs – interactive 3D summaries (source)
+
+The two web pages below are built from the files in this folder:
+
+- [ML-labb 1 – Hur exakt är π? 3D-sammanfattning](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/): from π to self-driving cars
+- [ML-labb 3 – Tyngdkraft, fjäderkraft och parameterskattning: 3D-sammanfattning](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/): from springs and free fall to healthcare
+
+Every number on the pages is calculated in the browser with the same formulas as in the notebooks, from the data that the notebooks were run with. The pages are in Swedish, with an English version (button **EN**, or `?lang=en` in the address).
+
+| File | Contents |
+|---|---|
+| `data/lab1.json`, `data/lab3.json` | the data and results exported when the notebooks were run (example data) |
+| `src/engine/main.js` | draws all figures of a page through one shared WebGL canvas, with labels, rotation and animation (the same engine as the 3D version of the Ohm's law lab) |
+| `src/engine/kit.js` | helpers for the 3D models: materials, tubes, arrows, axes, surfaces, least squares |
+| `src/engine/i18n.js`, `src/engine/style.css` | Swedish/English text and number formats; layout and colours |
+| `src/pi/` | ML-labb 1: `data.js` (all results), `scenes.js` (7 figures), `page.html` (text) |
+| `src/fjader/` | ML-labb 3: `data.js` (all results and the equation discovery), `scenes.js` (8 figures), `page.html` (text) |
+| `tools/run_notebooks.py` | runs both notebooks, saves their outputs and writes `data/*.json` |
+| `fonts/` | Fira Sans and Fira Math subsets ([SIL Open Font License 1.1](fonts/OFL.txt)) |
+
+## The students' own results
+
+The last cell of each notebook prints a link to the 3D summary with the group's own data after `#`, for example
+`…/ml-labb-1-pi-3d/#d=2.5,7.6,…&C=7.9,24.1,…&namn=1-krona|Tejprulle|…&klass=3.145,3.09,…`.
+The page then recalculates every result from that data. Nothing is sent anywhere: the part after `#` stays in the browser.
+
+## Build
+
+Requires Node.js 18 or later.
+
+```bash
+npm ci
+node build.mjs --deploy    # writes dist/<page>/index.html and copies it to ../docs/<page>/index.html
+```
+
+After a change in a notebook, run it again and rebuild:
+
+```bash
+pip install nbformat nbclient ipykernel numpy pandas scipy matplotlib plotly
+python tools/run_notebooks.py
+node build.mjs --deploy
+```
+
+The pages are published with GitHub Pages from the `docs/` folder of this repository.
+
+3D graphics: [three.js](https://threejs.org/) (MIT License), bundled with [esbuild](https://esbuild.github.io/).

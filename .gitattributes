@@ -2,3 +2,5 @@
 docs/** linguist-generated=true
 # Build tooling for the 3D web version: not counted in the repository's language statistics
 Lab_Resistors_Ohms_Law_Physics1_3D_source/** linguist-detectable=false
+# Build tooling for the 3D summaries of the ML labs: not counted in the repository's language statistics
+ML-labs_3D_source/** linguist-detectable=false

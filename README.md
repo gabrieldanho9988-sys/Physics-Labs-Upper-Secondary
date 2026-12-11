@@ -20,17 +20,25 @@ Students measure, build a model and let the computer estimate its parameters, wh
 
 | Lab | Physics | Mathematics and ML | Material |
 |---|---|---|---|
-| **ML-labb 1 – Hur exakt är π?** *(How accurate is π?)* | circumference and diameter; accuracy, precision and measurement uncertainty | the model *C = k·d*, loss function, searching for the minimum, least squares, residuals | [Notebook](ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb) · [Student guide (PDF)](ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Elevinstruktion.pdf) · [Open in Colab](https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb) |
-| **ML-labb 3 – Tyngdkraft, fjäderkraft och parameterskattning** *(Gravity, spring force and parameter estimation)* | free fall (*g*) and spring constant (*k*), measured with a motion sensor | linear and quadratic fitting, mean squared error, loss curve, data cleaning, training vs. test data | [Notebook](ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb) · [Student guide (PDF)](ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Instruktion.pdf) · [Open in Colab](https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb) |
+| **ML-labb 1 – Hur exakt är π?** *(How accurate is π?)* | circumference and diameter; accuracy, precision and measurement uncertainty | the model *C = k·d*, loss function, searching for the minimum, least squares, residuals | [Notebook](ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb) · [Student guide (PDF)](ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Elevinstruktion.pdf) · [Open in Colab](https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb) · **[🧊 3D summary](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/)** |
+| **ML-labb 3 – Tyngdkraft, fjäderkraft och parameterskattning** *(Gravity, spring force and parameter estimation)* | free fall (*g*) and spring constant (*k*), measured with a motion sensor | linear and quadratic fitting, mean squared error, loss curve, data cleaning, training vs. test data | [Notebook](ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb) · [Student guide (PDF)](ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Instruktion.pdf) · [Open in Colab](https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb) · **[🧊 3D summary](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/)** |
 
 The labs are a selection from a series in which each physics topic ends with an ML lab.
+
+### 🧊 Interactive 3D summaries
+Each lab has an interactive 3D summary that shows the notebook's results as 3D models you can rotate, connects the lab to a real application and discusses how AI can deepen our understanding of the physics. Swedish, with an English version.
+
+- **[ML-labb 1 in 3D: from π to self-driving cars](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/)**: every object rolls exactly one turn, so its track is its circumference (three diameters and a little more); least squares as a balance where each object weighs *d*²; the loss valley that becomes a bowl with gradient descent; and wheel odometry, where a self-driving car counts wheel turns (*s* = *N*·π·*d*) and calibrates its wheel circumference with the same least-squares formula as the lab.
+- **[ML-labb 3 in 3D: from springs and free fall to healthcare](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/)**: the ball over the ultrasound motion sensor; three independent estimates of *g* (slope, parabola and energy); training and testing on the spring; the oscillation as a shrinking spiral; ultrasound elastography, where tissue stiffness plays the role of the spring constant, and fall detection with accelerometers; and an equation-discovery algorithm (SINDy) that finds Newton's second law for the spring from the position data alone and reveals the mass of the hanger that nobody weighed.
+
+The notebooks also contain extra 3D figures (marked 🧊) that run in Colab, and they are saved with all outputs, so every graph is visible before anything is run. The last cell of each notebook creates a link to the 3D summary with the students' own results. Source: [ML-labs_3D_source](./ML-labs_3D_source/).
 
 ### How to run the labs
 1. Click **Open in Colab** and choose *File → Save a copy in Drive*.
 2. Run the cells from top to bottom. Students only change values marked `ÄNDRA HÄR` (“change here”) or in the form fields.
 3. No sensor for lab 3? Tick the `anvand_exempeldata` boxes to use the built-in example data.
 
-The code uses Python with NumPy, pandas, Matplotlib and SciPy, so nothing needs to be installed in Colab. Both notebooks have been tested end to end.
+The notebooks are saved already run with the example data, so all graphs and 3D figures show as soon as they open; the students' own data replaces them when they run the cells. The code uses Python with NumPy, pandas, Matplotlib, SciPy and Plotly, so nothing needs to be installed in Colab. Both notebooks have been tested end to end.
 
 ---
 
@@ -77,7 +85,7 @@ This material directly supports the new Gy25 curriculum, particularly:
 More lab material from my teaching will be added to this repository.
 
 ## 📜 License & attribution
-The Ohm's law lab is the work of Prof. Emeritus Dag Stranneby, shared here with attribution for educational and portfolio purposes. The ML labs (folders `ML-labb-1…` and `ML-labb-3…`) are written by Gabriel Danho.
+The Ohm's law lab is the work of Prof. Emeritus Dag Stranneby, shared here with attribution for educational and portfolio purposes. The ML labs (folders `ML-labb-1…` and `ML-labb-3…`) and their 3D summaries (`ML-labs_3D_source`) are written by Gabriel Danho.
 
 ---
 
