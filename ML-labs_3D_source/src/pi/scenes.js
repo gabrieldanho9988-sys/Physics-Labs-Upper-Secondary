@@ -9,7 +9,7 @@ import { T, fmt, fmtS, TEN, fmtEN, fmtSEN } from '../engine/i18n.js';
 const TEAL = '#15605A', TEAL2 = '#4F9D93', TEAL3 = '#A7D3CC', RED = '#C00000', NAVY = '#1F3864', GOLD = '#D19A1C', ORANGE = '#F59E0B', SLATE = '#64748B';
 
 export function makeScenes(R) {
-  const names = R.namn;
+  const names = (i) => R.name(i); // the object's name in the current language
   const sortedBy = (arr) => arr.map((_, i) => i).sort((a, b) => arr[a] - arr[b]);
 
   return {
@@ -43,7 +43,7 @@ export function makeScenes(R) {
             segs.push({ m, start: start * S, len: len * S });
             start += len; k++;
           }
-          const lab = ctx.label(names[i], V3(r + 0.05, r, z), { cls: 'strong', align: 'left' });
+          const lab = ctx.label(names(i), V3(r + 0.05, r, z), { cls: 'strong', align: 'left' });
           framePt(V3(-r, 0, z)); framePt(V3(-r, 2 * r, z)); framePt(V3(C * S + r, 0, z)); framePt(V3(C * S + r, 2 * r, z)); framePt(V3(C * S + r + 1.45, r, z));
           objs.push({ i, d, C, r, z, holder, spin, segs, lab });
         });
@@ -61,7 +61,7 @@ export function makeScenes(R) {
               sg.m.position.set(sg.start + vis / 2, 0.006, o.z);
             }
             o.lab.pos.set(x + o.r + 0.05, o.r, o.z);
-            o.lab.set(u > 0.999 ? `${names[o.i]} <span class="muted">·</span> <var>C</var>/<var>d</var> = ${fmt(o.C / o.d, 3)}` : names[o.i]);
+            o.lab.set(u > 0.999 ? `${names(o.i)} <span class="muted">·</span> <var>C</var>/<var>d</var> = ${fmt(o.C / o.d, 3)}` : names(o.i));
           }
           if (st.out) st.out.textContent = `${Math.round(u * 100)} %`;
           if (st.slider && document.activeElement !== st.slider) st.slider.value = String(u);
@@ -124,7 +124,7 @@ export function makeScenes(R) {
           const r0 = 0.07 + 0.28 * Math.sqrt(R.weight[i] / wmax);
           const m = mesh(new THREE.CylinderGeometry(1, 1, 1, 40), plastic(i === R.largest ? TEAL : TEAL2, 0.45));
           beam.add(m);
-          const lab = ctx.label(`${names[i]} <span class="muted">${fmt(100 * R.weight[i], R.weight[i] < 0.01 ? 1 : 0)} %</span>`, V3(), { cls: 'strong', align: 'above' });
+          const lab = ctx.label(`${names(i)} <span class="muted">${fmt(100 * R.weight[i], R.weight[i] < 0.01 ? 1 : 0)} %</span>`, V3(), { cls: 'strong', align: 'above' });
           return { i, m, r0, r: r0, x: X(R.ratio[i]), y: 0, a: 1, lab };
         });
         const byW = R.weight.map((w, i) => i).sort((a, b) => R.weight[b] - R.weight[a]);

@@ -4,8 +4,17 @@
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
 ![Level](https://img.shields.io/badge/Level-Upper%20secondary%20(Physics%201)-2a74b8?style=flat-square)
+![three.js](https://img.shields.io/badge/three.js-Interactive%203D-000000?style=flat-square&logo=threedotjs&logoColor=white)
 
-Physics labs I use in my teaching at Swedish upper secondary schools (gymnasium). The repository has two parts:
+Physics labs I use in my teaching at Swedish upper secondary schools (gymnasium).
+
+**🧊 New: physics × machine learning × real-world AI, in interactive 3D.** Students measure something simple, fit a model to their own data and learn the core ideas of machine learning. Each ML lab ends in an interactive 3D summary that shows every result from the notebook as a 3D model you can rotate, and follows the same idea out into the world. Click a banner to open it.
+
+<p><a href="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/?lang=en"><img src="assets/showcase/ml-lab-1-pi-to-self-driving-cars.png" width="100%" alt="ML lab 1 in interactive 3D, from π to self-driving cars. Step 1, physics: eight objects roll exactly one turn, so the circumference is three diameters and a bit. Step 2, machine learning: a loss bowl and gradient descent; k = 3.145 ± 0.007, with π inside the uncertainty. Step 3, self-driving cars: wheel odometry, where using k instead of π makes a car drift 1.2 m per km."></a></p>
+
+<p><a href="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/?lang=en"><img src="assets/showcase/ml-lab-3-springs-to-healthcare-ai.png" width="100%" alt="ML lab 3 in interactive 3D, from springs and free fall to healthcare AI. Step 1, physics: a motion sensor measures free fall (g = 9.81 m/s²) and an oscillating spring. Step 2, AI equation discovery: an algorithm finds a ≈ −93.5x − 0.28v and 62 g that nobody weighed. Step 3, healthcare: ultrasound measures tissue stiffness and watches detect falls."></a></p>
+
+The repository has two parts:
 
 1. **🤖 ML labs:** Python/Google Colab labs in which students take their own measurements and let the computer fit a model to them, learning the core ideas of machine learning through physics.
 2. **🔌 Örebro University collaboration:** labs carried out with my students in Örebro University's physics facilities, together with Prof. Emeritus Dag Stranneby.

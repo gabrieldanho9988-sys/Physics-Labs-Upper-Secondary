@@ -18,7 +18,7 @@ const V = {
   kbast: () => fmt(R.k_bast, 3),
   top3: () => `${fmt(100 * R.top3share, 0)} %`,
   meanRatio: () => fmt(R.meanRatio, 4),
-  largest: () => R.namn[R.largest],
+  largest: () => R.name(R.largest),
   kUtan: () => fmt(R.k_utan, 4),
   felsumma: () => fmt(R.felsumma, 2),
   Lmin: () => fmt(R.L_min, 2),
@@ -54,7 +54,7 @@ function table() {
   const t = document.getElementById('datatable');
   if (!t) return;
   const wmax = Math.max(...R.weight);
-  const rows = R.d.map((d, i) => `<tr><td>${R.namn[i]}</td><td>${fmt(d, 1)}</td><td>${fmt(R.C[i], 1)}</td><td>${fmt(R.ratio[i], 3)}</td><td><span class="bar" style="width:${(54 * R.weight[i]) / wmax}px"></span>${fmt(100 * R.weight[i], 1)} %</td></tr>`).join('');
+  const rows = R.d.map((d, i) => `<tr><td>${R.name(i)}</td><td>${fmt(d, 1)}</td><td>${fmt(R.C[i], 1)}</td><td>${fmt(R.ratio[i], 3)}</td><td><span class="bar" style="width:${(54 * R.weight[i]) / wmax}px"></span>${fmt(100 * R.weight[i], 1)} %</td></tr>`).join('');
   t.innerHTML = `<thead><tr><th>${T('Föremål', 'Object')}</th><th><var>d</var> (cm)</th><th><var>C</var> (cm)</th><th><var>C</var>/<var>d</var></th><th>${T('vikt i svaret', 'weight in the answer')}</th></tr></thead><tbody>${rows}</tbody>`;
 }
 

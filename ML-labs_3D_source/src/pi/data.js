@@ -3,9 +3,18 @@
 // A link from the notebook can carry a group's own values after #: d=…&C=…&namn=…|…&klass=…
 import RES from '../../data/lab1.json';
 import { sum, polyfit } from '../engine/kit.js';
+import { T } from '../engine/i18n.js';
+
+// English names of the notebook's example objects, used when the page is shown in English.
+// A group's own names (from a personal link) are shown as the group wrote them.
+const EN_NAMES = {
+  '1-krona': '1-krona coin', Tejprulle: 'Tape roll', Konservburk: 'Tin can', Kaffekopp: 'Coffee cup',
+  'CD-skiva': 'CD', Tallrik: 'Plate', Hink: 'Bucket', Papperskorg: 'Wastebasket',
+};
 
 export function readData() {
   const D = { d: RES.d.slice(), C: RES.C.slice(), namn: RES.namn.slice(), klass: RES.klassens_k.slice(), personal: false };
+  D.namnEN = D.namn.map((s) => EN_NAMES[s] || s);
   try {
     const h = new URLSearchParams(location.hash.slice(1));
     const nums = (s) => (s || '').split(',').map((x) => Number(x.trim())).filter((x) => x !== '' && isFinite(x));
@@ -15,6 +24,7 @@ export function readData() {
         D.d = d; D.C = C; D.personal = true;
         const nm = (h.get('namn') || '').split('|').map((s) => s.trim()).filter(Boolean);
         D.namn = d.map((_, i) => nm[i] || `Föremål ${i + 1}`);
+        D.namnEN = d.map((_, i) => nm[i] || `Object ${i + 1}`);
       }
     }
     if (h.get('klass')) {
@@ -29,6 +39,8 @@ export function compute(D) {
   const { d, C } = D;
   const n = d.length;
   const R = { ...D, n };
+  // the name of object i in the current language
+  R.name = (i) => T(D.namn[i], (D.namnEN || D.namn)[i]);
   const Sdd = sum(d.map((x) => x * x)), SdC = sum(d.map((x, i) => x * C[i]));
   R.L = (k, m = 0) => sum(d.map((x, i) => (C[i] - k * x - m) ** 2));
   // Del 3: the guess
