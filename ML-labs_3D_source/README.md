@@ -16,6 +16,7 @@ Every number on the pages is calculated in the browser with the same formulas as
 | `src/pi/` | ML-labb 1: `data.js` (all results), `scenes.js` (7 figures), `page.html` (text) |
 | `src/fjader/` | ML-labb 3: `data.js` (all results and the equation discovery), `scenes.js` (8 figures), `page.html` (text) |
 | `tools/run_notebooks.py` | runs both notebooks, saves their outputs and writes `data/*.json` |
+| `tools/showcase/` | makes the README banners from screenshots of the pages (see below) |
 | `fonts/` | Fira Sans and Fira Math subsets ([SIL Open Font License 1.1](fonts/OFL.txt)) |
 
 ## The students' own results
@@ -42,5 +43,17 @@ node build.mjs --deploy
 ```
 
 The pages are published with GitHub Pages from the `docs/` folder of this repository.
+
+## README banners
+
+The banners at the top of the repository README (`assets/showcase/`, also used on the GitHub profile and in Gy25-Physics-Math-AI-Labs) are made from screenshots of the built pages. After a change in a figure, make them again:
+
+```bash
+pip install playwright pillow imagequant && python -m playwright install chromium
+python tools/showcase/capture.py        # screenshots of the chosen figures, in English
+python tools/showcase/make_banners.py   # writes ../assets/showcase/*.png
+```
+
+Copy the new PNG files to the other two repositories if they should change there too.
 
 3D graphics: [three.js](https://threejs.org/) (MIT License), bundled with [esbuild](https://esbuild.github.io/).
