@@ -1,23 +1,29 @@
-# Step 2 of the README banners: one banner per lab, physics -> machine learning -> application,
+# Step 2 of the banners: one banner per lab, physics -> machine learning -> application,
 # composed from the screenshots of step 1 (capture.py) and rendered in Chromium.
-# Output: assets/showcase/<slug>.png in the repository (1760 px wide, rounded corners with
-# transparency). With the package imagequant installed the PNG is reduced to ~200 kB
-# with no visible loss; otherwise it is saved in full colour (~800 kB).
+# Output (1760 px wide, rounded corners with transparency):
+#   docs/showcase/ml-labb-1-<lang>.png, docs/showcase/ml-labb-3-<lang>.png   (the landing page)
+#   assets/showcase/<english name>.png                                      (README, English only)
+# With the package imagequant installed each PNG is reduced to ~200 kB with no visible loss;
+# otherwise it is saved in full colour (~800 kB).
 #
 #   pip install playwright pillow imagequant && python -m playwright install chromium
-#   python tools/showcase/make_banners.py
+#   python tools/showcase/make_banners.py              # English
+#   python tools/showcase/make_banners.py --lang sv    # Swedish
 #
 # Text uses Fira Sans (installed, or the subset in fonts/) and DejaVu Sans Mono.
-import asyncio, html, io, os
+import asyncio, html, io, os, sys
 from pathlib import Path
 from PIL import Image
 from playwright.async_api import async_playwright
 
+LANG = "sv" if "--lang" in sys.argv and sys.argv[sys.argv.index("--lang") + 1] == "sv" else "en"
 SRC = Path(__file__).resolve().parents[2]          # ML-labs_3D_source
 WORK = SRC / "dist" / "showcase"
-RAW, CROP = WORK / "raw", WORK / "crop"
-OUT = SRC.parent / "assets" / "showcase"
-CROP.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
+RAW, CROP = WORK / f"raw-{LANG}", WORK / f"crop-{LANG}"
+OUT_PAGES = SRC.parent / "docs" / "showcase"
+OUT_README = SRC.parent / "assets" / "showcase"
+for d in (CROP, OUT_PAGES, OUT_README):
+    d.mkdir(parents=True, exist_ok=True)
 FONTS = SRC / "fonts"
 
 ASPECT = 1.79  # panel width / height
@@ -30,32 +36,63 @@ BOX = {
 # colours of the profile banner: physics, AI, application
 C_PHYS, C_AI, C_APP = "#7cc4ff", "#a78bfa", "#2dd4bf"
 
-LABS = [
-    {
-        "slug": "ml-lab-1-pi-to-self-driving-cars",
-        "label": "ML LAB 1 · PHYSICS 1 × MACHINE LEARNING",
-        "badge": "Interactive 3D",
-        "title": "From π to self-driving cars",
-        "steps": [
-            ("roll", C_PHYS, "PHYSICS", "8 objects roll one turn: <i>C</i>&nbsp;=&nbsp;3&nbsp;diameters and a bit"),
-            ("bowl", C_AI, "MACHINE LEARNING", "Loss bowl and gradient descent: <i>k</i>&nbsp;=&nbsp;3.145&nbsp;±&nbsp;0.007, π&nbsp;inside"),
-            ("car", C_APP, "SELF-DRIVING CARS", "Wheel odometry: using <i>k</i> instead of π, a car drifts 1.2&nbsp;m per&nbsp;km"),
+NB = "&nbsp;"
+TEXT = {
+    "en": {
+        "badge": "Interactive 3D", "cta": "Open the interactive 3D summary ↗",
+        "labs": [
+            {
+                "name": "ml-labb-1", "readme": "ml-lab-1-pi-to-self-driving-cars",
+                "label": "ML LAB 1 · PHYSICS 1 × MACHINE LEARNING",
+                "title": "From π to self-driving cars",
+                "steps": [
+                    ("roll", C_PHYS, "PHYSICS", f"8 objects roll one turn: <i>C</i>{NB}={NB}3{NB}diameters and a bit"),
+                    ("bowl", C_AI, "MACHINE LEARNING", f"Loss bowl and gradient descent: <i>k</i>{NB}={NB}3.145{NB}±{NB}0.007, π{NB}inside"),
+                    ("car", C_APP, "SELF-DRIVING CARS", f"Wheel odometry: using <i>k</i> instead of π, a car drifts 1.2{NB}m per{NB}km"),
+                ],
+                "tags": ["Python", "Least squares", "Gradient descent", "three.js"],
+            },
+            {
+                "name": "ml-labb-3", "readme": "ml-lab-3-springs-to-healthcare-ai",
+                "label": "ML LAB 3 · PHYSICS 1 × MACHINE LEARNING",
+                "title": "From springs and free fall to healthcare AI",
+                "steps": [
+                    ("osc", C_PHYS, "PHYSICS", f"A motion sensor measures free fall (<i>g</i>{NB}={NB}9.81{NB}m/s²) and the oscillating spring"),
+                    ("sindy", C_AI, "AI · EQUATION DISCOVERY", f"Finds <i>a</i>{NB}≈{NB}−93.5<i>x</i>{NB}−{NB}0.28<i>v</i> and 62{NB}g that nobody weighed"),
+                    ("tissue", C_APP, "HEALTHCARE", "Ultrasound measures tissue stiffness; watches detect falls"),
+                ],
+                "tags": ["Python", "Regression", "Train / test", "SINDy", "three.js"],
+            },
         ],
-        "tags": ["Python", "Least squares", "Gradient descent", "three.js"],
     },
-    {
-        "slug": "ml-lab-3-springs-to-healthcare-ai",
-        "label": "ML LAB 3 · PHYSICS 1 × MACHINE LEARNING",
-        "badge": "Interactive 3D",
-        "title": "From springs and free fall to healthcare AI",
-        "steps": [
-            ("osc", C_PHYS, "PHYSICS", "A motion sensor measures free fall (<i>g</i>&nbsp;=&nbsp;9.81&nbsp;m/s²) and the oscillating spring"),
-            ("sindy", C_AI, "AI · EQUATION DISCOVERY", "Finds <i>a</i>&nbsp;≈&nbsp;−93.5<i>x</i>&nbsp;−&nbsp;0.28<i>v</i> and 62&nbsp;g that nobody weighed"),
-            ("tissue", C_APP, "HEALTHCARE", "Ultrasound measures tissue stiffness; watches detect falls"),
+    "sv": {
+        "badge": "Interaktiv 3D", "cta": "Öppna den interaktiva 3D-sammanfattningen ↗",
+        "labs": [
+            {
+                "name": "ml-labb-1",
+                "label": "ML-LABB 1 · FYSIK 1 × MASKININLÄRNING",
+                "title": "Från π till självkörande bilar",
+                "steps": [
+                    ("roll", C_PHYS, "FYSIK", f"8 föremål rullar exakt ett varv: <i>C</i>{NB}={NB}3{NB}diametrar och lite till"),
+                    ("bowl", C_AI, "MASKININLÄRNING", f"Datorn hittar botten i felsummans skål: <i>k</i>{NB}={NB}3,145{NB}±{NB}0,007, π{NB}ryms"),
+                    ("car", C_APP, "SJÄLVKÖRANDE BILAR", f"Hjulodometri: med <i>k</i> i stället för π hamnar bilen 1,2{NB}m fel per{NB}km"),
+                ],
+                "tags": ["Python", "Minsta kvadratmetoden", "Gradient descent", "three.js"],
+            },
+            {
+                "name": "ml-labb-3",
+                "label": "ML-LABB 3 · FYSIK 1 × MASKININLÄRNING",
+                "title": "Från fjädrar och fritt fall till AI i vården",
+                "steps": [
+                    ("osc", C_PHYS, "FYSIK", f"En rörelsesensor mäter fritt fall (<i>g</i>{NB}={NB}9,81{NB}m/s²) och en svängande fjäder"),
+                    ("sindy", C_AI, "AI · EKVATIONSUPPTÄCKT", f"Hittar <i>a</i>{NB}≈{NB}−93,5<i>x</i>{NB}−{NB}0,28<i>v</i> och 62{NB}g som ingen vägde"),
+                    ("tissue", C_APP, "SJUKVÅRD", "Ultraljud mäter vävnadens styvhet och klockor upptäcker fall"),
+                ],
+                "tags": ["Python", "Regression", "Träning och test", "SINDy", "three.js"],
+            },
         ],
-        "tags": ["Python", "Regression", "Train / test", "SINDy", "three.js"],
     },
-]
+}
 
 CSS = """
 @font-face { font-family: 'Fira Sans Subset'; font-weight: 400; src: url('""" + (FONTS / "FiraSans-Regular.woff2").as_uri() + """'); }
@@ -107,7 +144,7 @@ def crop(name):
     return out
 
 
-def page(lab):
+def page(lab, t):
     parts = []
     for i, (scene, col, kind, txt) in enumerate(lab["steps"]):
         if i:
@@ -118,37 +155,45 @@ def page(lab):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="card"><div class="bar"></div>
 <div class="head"><div class="label">{html.escape(lab["label"])}</div><div class="title">{html.escape(lab["title"])}</div>
-<div class="badge">{html.escape(lab["badge"])}</div></div>
+<div class="badge">{html.escape(t["badge"])}</div></div>
 <div class="row">{"".join(parts)}</div>
-<div class="foot">{tags}<span class="cta">Open the interactive 3D summary ↗</span></div>
+<div class="foot">{tags}<span class="cta">{html.escape(t["cta"])}</span></div>
 </div></body></html>'''
 
 
-def save(png_bytes, path):
+def save(png_bytes, *paths):
     im = Image.open(io.BytesIO(png_bytes))
     try:
         import imagequant
         im = imagequant.quantize_pil_image(im, dithering_level=1.0, max_colors=256)
-        im.save(path, optimize=True)
+        opts = {"optimize": True}
     except ImportError:
-        im.save(path)
-    print("wrote", path.relative_to(SRC.parent), path.stat().st_size // 1024, "kB")
+        opts = {}
+    for path in paths:
+        im.save(path, **opts)
+        print("wrote", path.relative_to(SRC.parent), path.stat().st_size // 1024, "kB")
 
 
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get("CHROME") or None)
         pg = await b.new_page(viewport={"width": 920, "height": 400}, device_scale_factor=2)
-        for lab in LABS:
-            f = WORK / f"{lab['slug']}.html"
-            f.write_text(page(lab), encoding="utf-8")
+        t = TEXT[LANG]
+        for lab in t["labs"]:
+            f = WORK / f"{lab['name']}-{LANG}.html"
+            f.write_text(page(lab, t), encoding="utf-8")
             await pg.goto(f.as_uri())
             await pg.wait_for_timeout(400)
             # every caption must fit in two lines above the tags
             bottoms = await pg.evaluate("() => [...document.querySelectorAll('.txt')].map(e => e.getBoundingClientRect().bottom)")
-            assert max(bottoms) <= 305, f"a caption is too long in {lab['slug']}: {bottoms}"
+            assert max(bottoms) <= 305, f"a caption is too long in {lab['name']} ({LANG}): {bottoms}"
+            wide = await pg.evaluate("() => { const f = document.querySelector('.foot'); return f.scrollWidth > f.clientWidth + 1; }")
+            assert not wide, f"the tags and the link do not fit in {lab['name']} ({LANG})"
             png = await (await pg.query_selector(".card")).screenshot(omit_background=True)
-            save(png, OUT / f"{lab['slug']}.png")
+            paths = [OUT_PAGES / f"{lab['name']}-{LANG}.png"]
+            if LANG == "en":
+                paths.append(OUT_README / f"{lab['readme']}.png")
+            save(png, *paths)
         await b.close()
 
 asyncio.run(main())

@@ -1,30 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physics Labs – Upper Secondary School</title>
-<link rel="canonical" href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary">
+<title>ML-labbar i fysik och matematik – Gabriel Danho</title>
+<meta name="description" content="Fysik 1 med maskininlärning: eleverna mäter, låter datorn anpassa en modell till sina egna mätvärden och ser samma idé i självkörande bilar och sjukvård. Interaktiva 3D-sammanfattningar.">
+<meta name="author" content="Gabriel Danho">
+<link rel="canonical" href="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/">
+<meta property="og:title" content="ML-labbar i fysik och matematik – interaktiva 3D-sammanfattningar">
+<meta property="og:description" content="Från π till självkörande bilar, från fjädrar och fritt fall till AI i vården. Fysik 1 med Python i Google Colab.">
+<meta property="og:image" content="https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/showcase/ml-labb-1-sv.png">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #E7EBF0; color: #1F2933;
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { background: #fff; border-radius: 6px; padding: 32px 36px; max-width: 560px; margin: 24px;
-    box-shadow: 0 1px 2px rgba(16, 36, 60, .07), 0 10px 30px rgba(16, 36, 60, .07); }
-  h1 { margin: 0 0 12px; font-size: 24px; color: #16304C; }
-  ul { margin: 0; padding-left: 1.2em; }
-  li { margin: 6px 0; }
-  a { color: #1D5A92; }
+  @font-face { font-family: 'Fira Sans'; font-weight: 400; font-display: swap; src: url('fonts/FiraSans-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Fira Sans'; font-weight: 600; font-display: swap; src: url('fonts/FiraSans-SemiBold.woff2') format('woff2'); }
+  @font-face { font-family: 'Fira Sans'; font-weight: 700; font-display: swap; src: url('fonts/FiraSans-Bold.woff2') format('woff2'); }
+  @font-face { font-family: 'Fira Sans'; font-style: italic; font-display: swap; src: url('fonts/FiraSans-Italic.woff2') format('woff2'); }
+
+  :root { --ink: #16263a; --text: #2c3b4e; --muted: #5d6c80; --line: #d3dce7; --link: #1d5a92;
+    --phys: #2f8fd8; --ai: #7c5ce6; --app: #129e8d; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #e9eef4; color: var(--text);
+    font: 17px/1.6 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  html[lang="sv"] .en, html[lang="en"] .sv { display: none !important; }
+  a { color: var(--link); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 24px 40px; }
+
+  .top { display: flex; align-items: center; gap: 16px; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--link); }
+  .langs { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .langs button { font: 600 13px/1 'Fira Sans', system-ui, sans-serif; letter-spacing: .06em; border: 0; background: none;
+    color: var(--muted); padding: 8px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  h1 { margin: 18px 0 6px; font-size: clamp(32px, 5.4vw, 48px); line-height: 1.1; color: var(--ink); letter-spacing: -.01em; }
+  .sub { margin: 0 0 18px; font-size: 18px; color: var(--muted); }
+  .rule { height: 4px; width: 120px; border-radius: 2px; background: linear-gradient(90deg, var(--phys), var(--ai), var(--app)); margin: 0 0 22px; }
+  .lead { margin: 0 0 10px; max-width: 46em; }
+  .hint { margin: 0 0 26px; font-size: 15px; color: var(--muted); }
+
+  .lab { margin: 0 0 34px; }
+  .lab > a { display: block; border-radius: 16px; transition: transform .18s ease, filter .18s ease;
+    filter: drop-shadow(0 6px 16px rgba(16, 36, 60, .18)); }
+  .lab > a:hover { transform: translateY(-3px); filter: drop-shadow(0 12px 26px rgba(16, 36, 60, .26)); }
+  .lab > a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+  .lab img { display: block; width: 100%; height: auto; aspect-ratio: 1760 / 720; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 4px 0; font-size: 15px; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .links .go { font-weight: 600; }
+
+  h2 { margin: 8px 0 14px; font-size: 24px; color: var(--ink); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 38px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border-radius: 12px; padding: 16px 18px 18px; border-top: 4px solid var(--c);
+    box-shadow: 0 1px 2px rgba(16, 36, 60, .06), 0 6px 18px rgba(16, 36, 60, .06); }
+  .steps b { display: block; color: var(--c); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .steps p { margin: 0; font-size: 16px; line-height: 1.5; }
+
+  .more { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; background: #fff; border-radius: 14px; overflow: hidden;
+    text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(16, 36, 60, .06), 0 6px 18px rgba(16, 36, 60, .08);
+    transition: transform .18s ease, box-shadow .18s ease; }
+  .more:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16, 36, 60, .08), 0 14px 30px rgba(16, 36, 60, .14); }
+  .more:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+  .more img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 627; align-self: center; }
+  .more div { padding: 20px 24px 20px 6px; align-self: center; }
+  .more h3 { margin: 0 0 6px; font-size: 21px; color: var(--ink); }
+  .more p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
+  .more .go { color: var(--link); font-weight: 600; font-size: 15px; }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  footer p { margin: 0 0 4px; }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .wrap { padding: 20px 16px 32px; }
+    .kicker { font-size: 11.5px; }
+    .sub { font-size: 16px; }
+    .steps { grid-template-columns: 1fr; gap: 10px; }
+    .more { grid-template-columns: 1fr; }
+    .more div { padding: 4px 18px 20px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Physics Labs – Upper Secondary School</h1>
-  <ul>
-    <li><a href="resistors-ohms-law-3d/">Resistorer och Ohms lag – interaktiv 3D-version</a> (Physics 1, in Swedish)</li>
-    <li><a href="ml-labb-1-pi-3d/">ML-labb 1: Hur exakt är π? – 3D-sammanfattning</a> (Physics 1 and machine learning, Swedish/English)</li>
-    <li><a href="ml-labb-3-tyngdkraft-fjaderkraft-3d/">ML-labb 3: Tyngdkraft, fjäderkraft och parameterskattning – 3D-sammanfattning</a> (Physics 1 and machine learning, Swedish/English)</li>
-    <li><a href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary">All labs on GitHub</a></li>
-  </ul>
-</main>
+<div class="wrap">
+  <div class="top">
+    <span class="kicker">Gabriel Danho · <span class="sv">Fysik 1 × maskininlärning</span><span class="en">Physics 1 × machine learning</span></span>
+    <div class="langs" role="group" aria-label="Språk / Language">
+      <button type="button" data-setlang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <h1><span class="sv">ML-labbar i fysik och matematik</span><span class="en">ML labs in physics and mathematics</span></h1>
+  <p class="sub"><span class="sv">Fysik 1 · Python i Google Colab · interaktiva 3D-sammanfattningar</span><span class="en">Physics 1 · Python in Google Colab · interactive 3D summaries</span></p>
+  <div class="rule"></div>
+  <p class="lead">
+    <span class="sv">Eleverna mäter något enkelt, låter datorn anpassa en modell till sina egna mätvärden och lär sig grunderna i maskininlärning på vägen. Varje labb avslutas med en interaktiv 3D-sammanfattning: alla resultat från labben blir 3D-modeller, och samma idé följs ut i verkligheten, till självkörande bilar och till sjukvården.</span>
+    <span class="en">Students measure something simple, let the computer fit a model to their own measurements and learn the basics of machine learning along the way. Each lab ends in an interactive 3D summary: every result from the lab becomes a 3D model, and the same idea is followed out into the world, to self-driving cars and to healthcare.</span>
+  </p>
+  <p class="hint"><span class="sv">Klicka på en bild för att öppna sammanfattningen. Figurerna går att vrida med musen eller fingret, och inga förkunskaper i programmering behövs för att titta.</span><span class="en">Click a picture to open the summary. The figures can be rotated with the mouse or a finger, and no programming knowledge is needed to look.</span></p>
+
+  <section class="lab">
+    <a data-lab="ml-labb-1-pi-3d/" href="ml-labb-1-pi-3d/?lang=sv">
+      <img data-src-sv="showcase/ml-labb-1-sv.png" data-src-en="showcase/ml-labb-1-en.png" src="showcase/ml-labb-1-sv.png" width="1760" height="720"
+        data-alt-sv="ML-labb 1 i interaktiv 3D, från π till självkörande bilar. Steg 1, fysik: 8 föremål rullar exakt ett varv, så omkretsen är 3 diametrar och lite till. Steg 2, maskininlärning: datorn hittar botten i felsummans skål, k = 3,145 ± 0,007 och π ryms i osäkerheten. Steg 3, självkörande bilar: med k i stället för π hamnar bilen 1,2 m fel per km."
+        data-alt-en="ML lab 1 in interactive 3D, from π to self-driving cars. Step 1, physics: eight objects roll exactly one turn, so the circumference is three diameters and a bit. Step 2, machine learning: a loss bowl and gradient descent, k = 3.145 ± 0.007 with π inside the uncertainty. Step 3, self-driving cars: using k instead of π makes a car drift 1.2 m per km."
+        alt="ML-labb 1 i interaktiv 3D, från π till självkörande bilar. Steg 1, fysik: 8 föremål rullar exakt ett varv, så omkretsen är 3 diametrar och lite till. Steg 2, maskininlärning: datorn hittar botten i felsummans skål, k = 3,145 ± 0,007 och π ryms i osäkerheten. Steg 3, självkörande bilar: med k i stället för π hamnar bilen 1,2 m fel per km.">
+    </a>
+    <div class="links">
+      <a class="go" data-lab="ml-labb-1-pi-3d/" href="ml-labb-1-pi-3d/?lang=sv"><span class="sv">Öppna 3D-sammanfattningen →</span><span class="en">Open the 3D summary →</span></a>
+      <a href="https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb"><span class="sv">Anteckningsboken i Google Colab</span><span class="en">The notebook in Google Colab</span></a>
+      <a href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Elevinstruktion.pdf"><span class="sv">Elevinstruktion (PDF)</span><span class="en">Student guide (PDF, Swedish)</span></a>
+    </div>
+  </section>
+
+  <section class="lab">
+    <a data-lab="ml-labb-3-tyngdkraft-fjaderkraft-3d/" href="ml-labb-3-tyngdkraft-fjaderkraft-3d/?lang=sv">
+      <img data-src-sv="showcase/ml-labb-3-sv.png" data-src-en="showcase/ml-labb-3-en.png" src="showcase/ml-labb-3-sv.png" width="1760" height="720" loading="lazy"
+        data-alt-sv="ML-labb 3 i interaktiv 3D, från fjädrar och fritt fall till AI i vården. Steg 1, fysik: en rörelsesensor mäter fritt fall, g = 9,81 m/s², och en svängande fjäder. Steg 2, AI och ekvationsupptäckt: algoritmen hittar a ≈ −93,5x − 0,28v och 62 g som ingen vägde. Steg 3, sjukvård: ultraljud mäter vävnadens styvhet och klockor upptäcker fall."
+        data-alt-en="ML lab 3 in interactive 3D, from springs and free fall to healthcare AI. Step 1, physics: a motion sensor measures free fall, g = 9.81 m/s², and an oscillating spring. Step 2, AI equation discovery: an algorithm finds a ≈ −93.5x − 0.28v and 62 g that nobody weighed. Step 3, healthcare: ultrasound measures tissue stiffness and watches detect falls."
+        alt="ML-labb 3 i interaktiv 3D, från fjädrar och fritt fall till AI i vården. Steg 1, fysik: en rörelsesensor mäter fritt fall, g = 9,81 m/s², och en svängande fjäder. Steg 2, AI och ekvationsupptäckt: algoritmen hittar a ≈ −93,5x − 0,28v och 62 g som ingen vägde. Steg 3, sjukvård: ultraljud mäter vävnadens styvhet och klockor upptäcker fall.">
+    </a>
+    <div class="links">
+      <a class="go" data-lab="ml-labb-3-tyngdkraft-fjaderkraft-3d/" href="ml-labb-3-tyngdkraft-fjaderkraft-3d/?lang=sv"><span class="sv">Öppna 3D-sammanfattningen →</span><span class="en">Open the 3D summary →</span></a>
+      <a href="https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb"><span class="sv">Anteckningsboken i Google Colab</span><span class="en">The notebook in Google Colab</span></a>
+      <a href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Instruktion.pdf"><span class="sv">Instruktion (PDF)</span><span class="en">Instructions (PDF, Swedish)</span></a>
+    </div>
+  </section>
+
+  <h2><span class="sv">Så hänger det ihop</span><span class="en">How it fits together</span></h2>
+  <ol class="steps">
+    <li style="--c: var(--phys)"><b><span class="sv">1 · Fysik</span><span class="en">1 · Physics</span></b>
+      <p><span class="sv">Eleverna gör en vanlig laboration i Fysik 1 och samlar egna mätvärden.</span><span class="en">Students do an ordinary Physics 1 lab and collect their own measurements.</span></p></li>
+    <li style="--c: var(--ai)"><b><span class="sv">2 · Maskininlärning</span><span class="en">2 · Machine learning</span></b>
+      <p><span class="sv">Datorn anpassar en modell genom att göra felet så litet som möjligt, samma princip som när en AI tränas.</span><span class="en">The computer fits a model by making the error as small as possible, the same principle as when an AI is trained.</span></p></li>
+    <li style="--c: var(--app)"><b><span class="sv">3 · Tillämpning</span><span class="en">3 · Application</span></b>
+      <p><span class="sv">Samma matematik används i självkörande bilar och i sjukvårdens ultraljud och falldetektering.</span><span class="en">The same mathematics is used in self-driving cars and in healthcare ultrasound and fall detection.</span></p></li>
+  </ol>
+
+  <h2><span class="sv">Fler interaktiva labbar</span><span class="en">More interactive labs</span></h2>
+  <a class="more" href="resistors-ohms-law-3d/">
+    <img src="resistors-ohms-law-3d/preview-v2.png" width="1200" height="627" loading="lazy"
+      data-alt-sv="Resistorer och Ohms lag, interaktiv 3D-version: ett batteri, en multimeter och en lampa i en sluten krets."
+      data-alt-en="Resistors and Ohm's law, interactive 3D version: a battery, a multimeter and a lamp in a closed circuit."
+      alt="Resistorer och Ohms lag, interaktiv 3D-version: ett batteri, en multimeter och en lampa i en sluten krets.">
+    <div>
+      <h3><span class="sv">Resistorer och Ohms lag i 3D</span><span class="en">Resistors and Ohm's law in 3D</span></h3>
+      <p><span class="sv">En laboration från samarbetet med Örebro universitet och prof. em. Dag Stranneby, där varje figur är en 3D-modell och strömmen syns som rörliga prickar.</span><span class="en">A lab from the collaboration with Örebro University and Prof. Emeritus Dag Stranneby, where every figure is a 3D model and the current is shown as moving dots (in Swedish).</span></p>
+      <span class="go"><span class="sv">Öppna labben →</span><span class="en">Open the lab →</span></span>
+    </div>
+  </a>
+
+  <footer>
+    <p><strong>Gabriel Danho</strong> · <span class="sv">Legitimerad gymnasielärare i fysik, matematik och AI</span><span class="en">Licensed upper-secondary teacher in physics, mathematics and AI</span></p>
+    <p><a href="https://github.com/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary"><span class="sv">Alla labbar, anteckningsböcker och källkod på GitHub</span><span class="en">All labs, notebooks and source code on GitHub</span></a> · <a href="https://github.com/gabrieldanho9988-sys"><span class="sv">GitHub-profil</span><span class="en">GitHub profile</span></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = 'ml-labs-lang';
+  function setLang(l) {
+    if (l !== 'en') l = 'sv';
+    document.documentElement.lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    var i, els;
+    els = document.querySelectorAll('[data-setlang]');
+    for (i = 0; i < els.length; i++) els[i].setAttribute('aria-pressed', String(els[i].getAttribute('data-setlang') === l));
+    els = document.querySelectorAll('img[data-src-sv]');
+    for (i = 0; i < els.length; i++) els[i].src = els[i].getAttribute('data-src-' + l);
+    els = document.querySelectorAll('img[data-alt-sv]');
+    for (i = 0; i < els.length; i++) els[i].alt = els[i].getAttribute('data-alt-' + l);
+    els = document.querySelectorAll('a[data-lab]');
+    for (i = 0; i < els.length; i++) els[i].href = els[i].getAttribute('data-lab') + '?lang=' + l;
+    document.title = l === 'en' ? 'ML labs in physics and mathematics – Gabriel Danho' : 'ML-labbar i fysik och matematik – Gabriel Danho';
+  }
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  setLang(q || saved || 'sv');
+  var btns = document.querySelectorAll('[data-setlang]');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { setLang(this.getAttribute('data-setlang')); });
+})();
+</script>
 </body>
 </html>

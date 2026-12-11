@@ -44,16 +44,16 @@ node build.mjs --deploy
 
 The pages are published with GitHub Pages from the `docs/` folder of this repository.
 
-## README banners
+## Banners and the landing page
 
-The banners at the top of the repository README (`assets/showcase/`, also used on the GitHub profile and in Gy25-Physics-Math-AI-Labs) are made from screenshots of the built pages. After a change in a figure, make them again:
+The landing page `docs/index.html` (https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/, Swedish by default, English with **EN** or `?lang=en`) shows one banner per ML lab: physics → machine learning → application. The banners are made from screenshots of the built pages and come in Swedish (`docs/showcase/*-sv.png`) and English (`docs/showcase/*-en.png`, also `assets/showcase/` for the README, the GitHub profile and Gy25-Physics-Math-AI-Labs). After a change in a figure, make them again:
 
 ```bash
 pip install playwright pillow imagequant && python -m playwright install chromium
-python tools/showcase/capture.py        # screenshots of the chosen figures, in English
-python tools/showcase/make_banners.py   # writes ../assets/showcase/*.png
+python tools/showcase/capture.py --lang sv && python tools/showcase/make_banners.py --lang sv
+python tools/showcase/capture.py --lang en && python tools/showcase/make_banners.py --lang en
 ```
 
-Copy the new PNG files to the other two repositories if they should change there too.
+Copy the new English PNG files to the other two repositories if they should change there too.
 
 3D graphics: [three.js](https://threejs.org/) (MIT License), bundled with [esbuild](https://esbuild.github.io/).
