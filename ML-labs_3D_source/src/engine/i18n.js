@@ -53,3 +53,11 @@ export function initLang() {
   for (const b of document.querySelectorAll('[data-setlang]')) b.addEventListener('click', () => setLang(b.dataset.setlang));
   setLang(lang);
 }
+
+// the same formats, always in English (for the sections that are always in English)
+const inEN = (fn) => (...a) => { const p = I18N.lang; I18N.lang = 'en'; try { return fn(...a); } finally { I18N.lang = p; } };
+export const fmtEN = inEN(fmt);
+export const fmtSEN = inEN(fmtS);
+export const TEN = (sv, en) => en;
+// run fn with the language of the element (English inside .force-en)
+export function inLangOf(el, fn) { return el && el.closest && el.closest('.force-en') ? inEN(fn)() : fn(); }

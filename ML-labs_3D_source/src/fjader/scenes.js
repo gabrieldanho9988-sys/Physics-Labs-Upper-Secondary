@@ -3,7 +3,7 @@ import {
   THREE, V3, plastic, metal, glassy, flat, mesh, rod, setRod, ball, tube, lines, rbox, surface, ramp,
   axis, niceTicks, clamp, smooth, lerp, canvasTex, FONT, polyval,
 } from '../engine/kit.js';
-import { T, fmt, fmtS } from '../engine/i18n.js';
+import { T, fmt, fmtS, TEN, fmtEN, fmtSEN } from '../engine/i18n.js';
 import { TERMS } from './data.js';
 
 // the notebook's colours
@@ -372,6 +372,7 @@ export function makeScenes(R) {
     tissue: {
       view: { elev: 26, azim: -26, fov: 26, margin: 1.06, limits: { azim: 50, up: 30, down: 18 }, shadow: 0.14, labelScale: 0.024 },
       build(ctx) {
+        const T = TEN, fmt = fmtEN, fmtS = fmtSEN; // this figure sits in an English-only section
         // units: cm. Block 12 x 5 x 8 cm, a stiffer lump inside.
         const W = 12, H = 5, Dp = 8, rho = 1000;
         const inc = { x: 1.6, y: 2.3, z: 0, r: 1.15 };
@@ -459,6 +460,7 @@ export function makeScenes(R) {
     fall: {
       view: { elev: 16, azim: -18, fov: 26, margin: 1.05, limits: { azim: 45, up: 30, down: 12 }, shadow: 0.1, labelScale: 0.024 },
       build(ctx) {
+        const T = TEN, fmt = fmtEN, fmtS = fmtSEN; // this figure sits in an English-only section
         const t0 = A.t[0], t1 = A.t[A.t.length - 1];
         const Lx = 3.6, Hy = 0.6, X = (t) => ((t - t0) / (t1 - t0)) * Lx, Y = (g) => clamp(g, -0.2, 3.6) * Hy;
         const phase = (i) => (A.sel[i] ? 'fly' : A.acc[i] > 1.35 ? 'hit' : 'hand');
@@ -515,6 +517,7 @@ export function makeScenes(R) {
     sindy: {
       view: { elev: 18, azim: -10, fov: 24, margin: 1.06, limits: { azim: 50, up: 30, down: 16 }, shadow: 0.12, labelScale: 0.024 },
       build(ctx) {
+        const T = TEN, fmt = fmtEN, fmtS = fmtSEN; // this figure sits in an English-only section
         if (!D) { ctx.label(T('För lite data för att hitta en ekvation.', 'Too little data to find an equation.'), V3(0, 0.5, 0), { cls: 'strong' }); ctx.root.add(rbox(3, 0.05, 1, plastic('#F1F4F8', 0.7))); return; }
         const gap = 0.62, n = TERMS.length, x0 = -2.75;
         const fmax = Math.max(...D.fullNorm), cmax = Math.max(...D.fullNorm);

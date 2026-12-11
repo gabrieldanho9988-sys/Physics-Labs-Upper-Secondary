@@ -1,5 +1,5 @@
 // Entry of the 3D summary of ML-labb 3: fills in every number and starts the 3D figures.
-import { initLang, onLang, fmt, T } from '../engine/i18n.js';
+import { initLang, onLang, fmt, T, inLangOf } from '../engine/i18n.js';
 import { boot3D } from '../engine/main.js';
 import { readData, TERMS } from './data.js';
 import { makeScenes } from './scenes.js';
@@ -43,7 +43,10 @@ const V = {
   },
 };
 
-function render() { for (const el of document.querySelectorAll('[data-v]')) { const f = V[el.dataset.v]; if (f) el.innerHTML = f(); } }
+function render() {
+  // values inside the English-only sections are written in English (decimal point)
+  for (const el of document.querySelectorAll('[data-v]')) { const f = V[el.dataset.v]; if (f) el.innerHTML = inLangOf(el, f); }
+}
 onLang(render);
 initLang();
 boot3D(makeScenes(R));

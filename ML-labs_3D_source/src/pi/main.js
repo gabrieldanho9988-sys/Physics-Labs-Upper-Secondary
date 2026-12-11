@@ -1,5 +1,5 @@
 // Entry of the 3D summary of ML-labb 1: fills in every number, builds the table and starts the 3D figures.
-import { initLang, onLang, fmt, fmtS, T, withUnc } from '../engine/i18n.js';
+import { initLang, onLang, fmt, fmtS, T, withUnc, inLangOf } from '../engine/i18n.js';
 import { boot3D } from '../engine/main.js';
 import { readData } from './data.js';
 import { makeScenes } from './scenes.js';
@@ -59,7 +59,8 @@ function table() {
 }
 
 function render() {
-  for (const el of document.querySelectorAll('[data-v]')) { const f = V[el.dataset.v]; if (f) el.innerHTML = f(); }
+  // values inside the English-only sections are written in English (decimal point)
+  for (const el of document.querySelectorAll('[data-v]')) { const f = V[el.dataset.v]; if (f) el.innerHTML = inLangOf(el, f); }
   const card = document.querySelector('[data-v="insideCard"]');
   if (card) card.classList.toggle('ok', R.inside);
   table();

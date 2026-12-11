@@ -5,7 +5,7 @@ The two web pages below are built from the files in this folder:
 - [ML-labb 1 – Hur exakt är π? 3D-sammanfattning](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/): from π to self-driving cars
 - [ML-labb 3 – Tyngdkraft, fjäderkraft och parameterskattning: 3D-sammanfattning](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/): from springs and free fall to healthcare
 
-Every number on the pages is calculated in the browser with the same formulas as in the notebooks, from the data that the notebooks were run with. The pages are in Swedish, with an English version (button **EN**, or `?lang=en` in the address).
+Every number on the pages is calculated in the browser with the same formulas as in the notebooks, from the data that the notebooks were run with. The pages are in Swedish, but the application and AI sections (and their figures) are always in English, and a glossary before them links the lab's Swedish terms to the English machine-learning terms. The whole page switches to English with the button **EN**, or `?lang=en` in the address. Sections are made English-only with the class `force-en`.
 
 | File | Contents |
 |---|---|

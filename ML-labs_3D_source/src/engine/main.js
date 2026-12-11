@@ -134,12 +134,13 @@ class View {
     controls.addEventListener('change', () => wake(250));
 
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'reset'; btn.title = T('Återställ vyn', 'Reset view'); btn.setAttribute('aria-label', btn.title);
+    const tt = el.closest('.force-en') ? (sv, en) => en : T;
+    btn.type = 'button'; btn.className = 'reset'; btn.title = tt('Återställ vyn', 'Reset view'); btn.setAttribute('aria-label', btn.title);
     btn.innerHTML = RESET_SVG;
     btn.addEventListener('pointerdown', (e) => e.stopPropagation());
     btn.addEventListener('click', () => this.resetView());
     const hint = document.createElement('span');
-    hint.className = 'hint'; hint.textContent = T('3D · dra för att vrida', '3D · drag to rotate');
+    hint.className = 'hint'; hint.textContent = tt('3D · dra för att vrida', '3D · drag to rotate');
     el.append(btn, hint);
     this.extraEls.push(btn, hint);
     el.classList.add('ready');

@@ -120,8 +120,25 @@
   </div>
 </article>
 
+<!-- ===================================================================== glossary (before the English sections) -->
+<article class="sheet" id="ordlista">
+  <h2 class="sec"><span class="badge"><span class="sv">Ord</span><span class="en">Terms</span></span><span class="sv">Fysik och maskininlärning: samma begrepp, olika ord</span><span class="en">Physics and machine learning: same ideas, different words</span></h2>
+  <p><span class="sv">Tillämpningen och AI-delen här nedanför är på engelska. Här är labbens begrepp och vad de heter i maskininlärning.</span><span class="en">The lab's concepts and what they are called in machine learning.</span></p>
+  <div class="gloss">
+    <div class="h"><span class="sv">I LABBEN</span><span class="en">IN THE LAB</span></div><div class="h"></div><div class="h">IN MACHINE LEARNING</div>
+    <div><span class="sv">modellen <var>C</var> = <var>k</var> · <var>d</var></span><span class="en">the model <var>C</var> = <var>k</var> · <var>d</var></span></div><div class="arrow">↔</div><div class="r">model</div>
+    <div><span class="sv">talet <var>k</var></span><span class="en">the number <var>k</var></span></div><div class="arrow">↔</div><div class="r">parameter (weight)</div>
+    <div><span class="sv">felsumman <var>L</var>(<var>k</var>)</span><span class="en">the loss <var>L</var>(<var>k</var>)</span></div><div class="arrow">↔</div><div class="r">loss function</div>
+    <div><span class="sv">leta upp botten av dalen</span><span class="en">find the bottom of the valley</span></div><div class="arrow">↔</div><div class="r">training</div>
+    <div><span class="sv">små steg nedför</span><span class="en">small steps downhill</span></div><div class="arrow">↔</div><div class="r">gradient descent</div>
+    <div><span class="sv">noggrannhet</span><span class="en">accuracy</span></div><div class="arrow">↔</div><div class="r">bias</div>
+    <div>precision</div><div class="arrow">↔</div><div class="r">variance</div>
+    <div><span class="sv">mätosäkerhet</span><span class="en">measurement uncertainty</span></div><div class="arrow">↔</div><div class="r">model uncertainty</div>
+  </div>
+</article>
+
 <!-- ===================================================================== application -->
-<article class="sheet" id="tillampning" style="--lab:#7C5CD6">
+<article class="sheet force-en" id="tillampning" lang="en" style="--lab:#7C5CD6">
   <h2 class="sec"><span class="badge app"><span class="sv">Tillämpning</span><span class="en">Application</span></span><span class="sv">Så vet en självkörande bil var den är</span><span class="en">How a self-driving car knows where it is</span></h2>
   <p class="lead"><span class="sv">En självkörande bil behöver veta var den är på ungefär 10 cm när, och vanlig GPS kan vara flera meter fel. En av bilens ledtrådar är därför hjulen. Varje hjulvarv flyttar bilen lika långt som hjulets omkrets: <var>s</var> = <var>N</var> · π · <var>d</var>. Det kallas hjulodometri.</span><span class="en">A self-driving car needs to know where it is to within about 10 cm, and ordinary GPS can be several metres off. One of the car's clues is therefore its wheels. Every turn of a wheel moves the car as far as the wheel's circumference: <var>s</var> = <var>N</var> · π · <var>d</var>. This is called wheel odometry.</span></p>
   <figure class="fig">
@@ -137,7 +154,7 @@
 </article>
 
 <!-- ===================================================================== AI -->
-<article class="sheet" id="ai" style="--lab:#2A74B8">
+<article class="sheet force-en" id="ai" lang="en" style="--lab:#2A74B8">
   <h2 class="sec"><span class="badge ai">AI</span><span class="sv">Hur AI kan ge oss mer förståelse</span><span class="en">How AI can deepen our understanding</span></h2>
   <figure class="fig">
     <div class="stage" data-scene="grow" style="--ar:2.3;--arm:0.62"></div>
@@ -150,18 +167,6 @@
     <div class="card"><h4><span class="n">4</span><span class="sv">Felen är ofta det mest intressanta</span><span class="en">The errors are often the most interesting part</span></h4><p><span class="sv">Det modellen inte förklarar, residualerna, kan avslöja något nytt: ett trasigt däck, en sensor som glider, eller ett fenomen ingen har sett. AI kan söka igenom miljontals mätningar efter sådana mönster.</span><span class="en">What the model does not explain, the residuals, can reveal something new: a faulty tyre, a drifting sensor, or a phenomenon nobody has seen. AI can search millions of measurements for such patterns.</span></p></div>
   </div>
 
-  <h3 class="sub"><span class="sv">Fysik och maskininlärning: samma begrepp, olika ord</span><span class="en">Physics and machine learning: same ideas, different words</span></h3>
-  <div class="gloss">
-    <div class="h"><span class="sv">I LABBEN</span><span class="en">IN THE LAB</span></div><div class="h"></div><div class="h"><span class="sv">I MASKININLÄRNING</span><span class="en">IN MACHINE LEARNING</span></div>
-    <div><span class="sv">modellen <var>C</var> = <var>k</var> · <var>d</var></span><span class="en">the model <var>C</var> = <var>k</var> · <var>d</var></span></div><div class="arrow">↔</div><div class="r"><span class="sv">modell</span><span class="en">model</span></div>
-    <div><span class="sv">talet <var>k</var></span><span class="en">the number <var>k</var></span></div><div class="arrow">↔</div><div class="r"><span class="sv">parameter (vikt)</span><span class="en">parameter (weight)</span></div>
-    <div><span class="sv">felsumman <var>L</var>(<var>k</var>)</span><span class="en">the loss <var>L</var>(<var>k</var>)</span></div><div class="arrow">↔</div><div class="r"><span class="sv">förlustfunktion</span><span class="en">loss function</span></div>
-    <div><span class="sv">leta upp botten av dalen</span><span class="en">find the bottom of the valley</span></div><div class="arrow">↔</div><div class="r"><span class="sv">träning</span><span class="en">training</span></div>
-    <div><span class="sv">små steg nedför</span><span class="en">small steps downhill</span></div><div class="arrow">↔</div><div class="r">gradient descent</div>
-    <div><span class="sv">noggrannhet</span><span class="en">accuracy</span></div><div class="arrow">↔</div><div class="r">bias</div>
-    <div>precision</div><div class="arrow">↔</div><div class="r"><span class="sv">varians</span><span class="en">variance</span></div>
-    <div><span class="sv">mätosäkerhet</span><span class="en">measurement uncertainty</span></div><div class="arrow">↔</div><div class="r"><span class="sv">osäkerhet i modellen</span><span class="en">model uncertainty</span></div>
-  </div>
 
   <h3 class="sub"><span class="sv">Källor</span><span class="en">Sources</span></h3>
   <ul class="refs">

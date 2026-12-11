@@ -3,7 +3,7 @@ import {
   THREE, V3, plastic, metal, glassy, flat, mesh, rod, setRod, arrow, ball, tube, lines, rbox, surface, ramp,
   axis, niceTicks, clamp, smooth, lerp, canvasTex, FONT,
 } from '../engine/kit.js';
-import { T, fmt, fmtS } from '../engine/i18n.js';
+import { T, fmt, fmtS, TEN, fmtEN, fmtSEN } from '../engine/i18n.js';
 
 // the notebook's colours
 const TEAL = '#15605A', TEAL2 = '#4F9D93', TEAL3 = '#A7D3CC', RED = '#C00000', NAVY = '#1F3864', GOLD = '#D19A1C', ORANGE = '#F59E0B', SLATE = '#64748B';
@@ -393,6 +393,7 @@ export function makeScenes(R) {
     car: {
       view: { elev: 21, azim: -38, fov: 26, margin: 1.02, limits: { azim: 40, up: 26, down: 14 }, shadow: 0.2, labelScale: 0.024, noGround: false, fixedBox: [[-8.5, 0, -4.8], [8.5, 2.9, 3.6]], narrowBox: [[-6, 0, -4.6], [6, 2.9, 3.4]], narrowBelow: 560 },
       build(ctx) {
+        const T = TEN, fmt = fmtEN, fmtS = fmtSEN; // this figure sits in an English-only section
         const st = ctx.state;
         const D0 = 0.632; // the car's own idea of the wheel diameter (m), e.g. a 205/55 R16 tyre
         st.delta = -0.01; st.useK = false; st.calib = false; st.s = 0; st.speed = 38; st.fixS = 0; st.fixN = 0; st.Cest = null; st.pairs = [];
@@ -524,6 +525,7 @@ export function makeScenes(R) {
     grow: {
       view: { elev: 38, azim: -14, fov: 24, margin: 1.04, limits: { azim: 40, up: 30, down: 20 }, shadow: 0.1, labelScale: 0.024, narrowBox: [[-1.4, -2.9, -1.2], [1.4, 3.4, 1.2]], narrowBelow: 560 },
       build(ctx) {
+        const T = TEN, fmt = fmtEN, fmtS = fmtSEN; // this figure sits in an English-only section
         // on a phone the three landscapes are stacked; on a wide screen they stand side by side
         const narrow = ctx.el.clientWidth < 560;
         const gap = 3.3;

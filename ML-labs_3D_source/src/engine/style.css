@@ -8,6 +8,9 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 html[lang="sv"] .en, html[lang="en"] .sv { display: none !important; }
+/* the applications and the AI parts are always in English */
+.force-en .sv { display: none !important; }
+html[lang="sv"] .force-en .en { display: inline !important; }
 body {
   margin: 0; background: #E7EBF0; color: var(--ink);
   font-family: "Fira Sans", "Fira Math Sym", system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| 🧊 **3D summary** | **[Open the interactive 3D summary](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/)**: from π to self-driving cars (Swedish, with an English version) |
+| 🧊 **3D summary** | **[Open the interactive 3D summary](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-1-pi-3d/)**: from π to self-driving cars (Swedish; the self-driving-car application and the AI section in English) |
 | 📓 **Notebook** | [Open in Colab](https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-1_Hur-exakt-ar-pi/ML-labb-1_Hur-exakt-ar-pi.ipynb) · [View the notebook](ML-labb-1_Hur-exakt-ar-pi.ipynb) |
 | 📄 **Student guide** | [ML-labb-1_Elevinstruktion.pdf](ML-labb-1_Elevinstruktion.pdf) |
 

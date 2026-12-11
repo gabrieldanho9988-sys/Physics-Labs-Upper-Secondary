@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| 🧊 **3D summary** | **[Open the interactive 3D summary](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/)**: from springs and free fall to healthcare (Swedish, with an English version) |
+| 🧊 **3D summary** | **[Open the interactive 3D summary](https://gabrieldanho9988-sys.github.io/Physics-Labs-Upper-Secondary/ml-labb-3-tyngdkraft-fjaderkraft-3d/)**: from springs and free fall to healthcare (Swedish; the healthcare application and the AI section in English) |
 | 📓 **Notebook** | [Open in Colab](https://colab.research.google.com/github/gabrieldanho9988-sys/Physics-Labs-Upper-Secondary/blob/main/ML-labb-3_Tyngdkraft-och-fjaderkraft/ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb) · [View the notebook](ML-labb-3_Tyngdkraft-och-fjaderkraft.ipynb) |
 | 📄 **Student guide** | [ML-labb-3_Instruktion.pdf](ML-labb-3_Instruktion.pdf) |
 

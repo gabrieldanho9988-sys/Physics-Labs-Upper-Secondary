@@ -106,8 +106,24 @@
   <p><span class="sv">Mittläget blev <span data-v="medel"></span> m, nästan exakt där kartongskivan hängde stilla med 200 g i del B (<span data-v="l200"></span> m). En svängning tar <span data-v="T"></span> s.</span><span class="en">The centre came out at <span data-v="medel"></span> m, almost exactly where the card hung still with 200 g in part B (<span data-v="l200"></span> m). One oscillation takes <span data-v="T"></span> s.</span></p>
 </article>
 
+<!-- ===================================================================== glossary (before the English sections) -->
+<article class="sheet" id="ordlista">
+  <h2 class="sec"><span class="badge"><span class="sv">Ord</span><span class="en">Terms</span></span><span class="sv">Fysik och maskininlärning: samma begrepp, olika ord</span><span class="en">Physics and machine learning: same ideas, different words</span></h2>
+  <p><span class="sv">Tillämpningen och AI-delen här nedanför är på engelska. Här är labbens begrepp och vad de heter i maskininlärning.</span><span class="en">The lab's concepts and what they are called in machine learning.</span></p>
+  <div class="gloss">
+    <div class="h"><span class="sv">I LABBEN</span><span class="en">IN THE LAB</span></div><div class="h"></div><div class="h">IN MACHINE LEARNING</div>
+    <div><span class="sv">parameterskattning</span><span class="en">parameter estimation</span></div><div class="arrow">↔</div><div class="r">training</div>
+    <div><var>g</var>, <var>k</var></div><div class="arrow">↔</div><div class="r">parameters (weights)</div>
+    <div><span class="sv">medelkvadratfelet</span><span class="en">mean squared error</span></div><div class="arrow">↔</div><div class="r">loss (MSE)</div>
+    <div><span class="sv">välja tiden då bollen flyger</span><span class="en">choosing the time when the ball flies</span></div><div class="arrow">↔</div><div class="r">data cleaning</div>
+    <div><span class="sv">träningsdata och testdata</span><span class="en">training data and test data</span></div><div class="arrow">↔</div><div class="r">training data and test data</div>
+    <div><span class="sv">2 kg i fjädern</span><span class="en">2 kg on the spring</span></div><div class="arrow">↔</div><div class="r">out of distribution</div>
+    <div><span class="sv">hitta modellen själv</span><span class="en">finding the model itself</span></div><div class="arrow">↔</div><div class="r">equation discovery (SINDy)</div>
+  </div>
+</article>
+
 <!-- ===================================================================== application -->
-<article class="sheet" id="sjukvard" style="--lab:#7C5CD6">
+<article class="sheet force-en" id="sjukvard" lang="en" style="--lab:#7C5CD6">
   <h2 class="sec"><span class="badge app"><span class="sv">Tillämpning</span><span class="en">Application</span></span><span class="sv">Samma fysik i sjukvården</span><span class="en">The same physics in healthcare</span></h2>
   <h3 class="sub"><span class="sv">Ultraljud som känner hur styv vävnaden är</span><span class="en">Ultrasound that feels how stiff tissue is</span></h3>
   <p><span class="sv">Rörelsesensorn är ett ekolod: den mäter tiden tills ekot kommer tillbaka, och avståndet blir <var>s</var> = <var>v</var> · <var>t</var> / 2. Ljudet går med ungefär 343 m/s i luft. Sjukvårdens ultraljud använder samma princip, men i mjuk vävnad går ljudet med ungefär 1540 m/s. Med elastografi kan ultraljudet dessutom mäta hur styv vävnaden är: hur mycket den ger efter för en knuff, precis som fjädern.</span><span class="en">The motion sensor is an echo sounder: it measures the time until the echo returns, and the distance is <var>s</var> = <var>v</var> · <var>t</var> / 2. Sound travels at about 343 m/s in air. Medical ultrasound uses the same principle, but in soft tissue sound travels at about 1540 m/s. With elastography the ultrasound can also measure how stiff the tissue is: how much it gives under a push, just like the spring.</span></p>
@@ -129,7 +145,7 @@
 </article>
 
 <!-- ===================================================================== AI -->
-<article class="sheet" id="ai" style="--lab:#2A74B8">
+<article class="sheet force-en" id="ai" lang="en" style="--lab:#2A74B8">
   <h2 class="sec"><span class="badge ai">AI</span><span class="sv">Hur AI kan ge oss mer förståelse</span><span class="en">How AI can deepen our understanding</span></h2>
   <h3 class="sub"><span class="sv">Datorn hittar ekvationen själv</span><span class="en">The computer finds the equation itself</span></h3>
   <p><span class="sv">I del B gav vi datorn modellen och lät den hitta talet <var>k</var>. Men kan datorn hitta själva modellen? Vi gav en algoritm bara lägesdata från svängningen i del C och sex möjliga termer: 1, <var>x</var>, <var>v</var>, <var>x</var>², <var>x</var>·<var>v</var> och <var>x</var>³. Den prövade alla 63 kombinationer och valde den enklaste som förklarar datan nästan lika bra som den bästa.</span><span class="en">In part B we gave the computer the model and let it find the number <var>k</var>. But can the computer find the model itself? We gave an algorithm nothing but the position data from the oscillation in part C and six possible terms: 1, <var>x</var>, <var>v</var>, <var>x</var>², <var>x</var>·<var>v</var> and <var>x</var>³. It tried all 63 combinations and chose the simplest one that explains the data almost as well as the best.</span></p>
@@ -149,17 +165,6 @@
     <div class="card"><h4><span class="n">4</span><span class="sv">Sensorer överallt, fysik i botten</span><span class="en">Sensors everywhere, physics underneath</span></h4><p><span class="sv">Fallskydd, stegräknare och ultraljud bygger på samma fysik som labben: <var>v</var> = <var>s</var>/<var>t</var>, <var>F</var> = <var>m</var>·<var>a</var> och Hookes lag. AI tolkar signalerna, men det är fysiken som gör att vi förstår vad de betyder.</span><span class="en">Fall detection, step counters and ultrasound rest on the same physics as the lab: <var>v</var> = <var>s</var>/<var>t</var>, <var>F</var> = <var>m</var>·<var>a</var> and Hooke's law. AI interprets the signals, but physics is what lets us understand what they mean.</span></p></div>
   </div>
 
-  <h3 class="sub"><span class="sv">Fysik och maskininlärning: samma begrepp, olika ord</span><span class="en">Physics and machine learning: same ideas, different words</span></h3>
-  <div class="gloss">
-    <div class="h"><span class="sv">I LABBEN</span><span class="en">IN THE LAB</span></div><div class="h"></div><div class="h"><span class="sv">I MASKININLÄRNING</span><span class="en">IN MACHINE LEARNING</span></div>
-    <div><span class="sv">parameterskattning</span><span class="en">parameter estimation</span></div><div class="arrow">↔</div><div class="r"><span class="sv">träning</span><span class="en">training</span></div>
-    <div><var>g</var>, <var>k</var></div><div class="arrow">↔</div><div class="r"><span class="sv">parametrar (vikter)</span><span class="en">parameters (weights)</span></div>
-    <div><span class="sv">medelkvadratfelet</span><span class="en">mean squared error</span></div><div class="arrow">↔</div><div class="r"><span class="sv">förlust (MSE)</span><span class="en">loss (MSE)</span></div>
-    <div><span class="sv">välja tiden då bollen flyger</span><span class="en">choosing the time when the ball flies</span></div><div class="arrow">↔</div><div class="r"><span class="sv">datarensning</span><span class="en">data cleaning</span></div>
-    <div><span class="sv">träningsdata och testdata</span><span class="en">training data and test data</span></div><div class="arrow">↔</div><div class="r"><span class="sv">träningsdata och testdata</span><span class="en">training data and test data</span></div>
-    <div><span class="sv">2 kg i fjädern</span><span class="en">2 kg on the spring</span></div><div class="arrow">↔</div><div class="r"><span class="sv">utanför träningsområdet</span><span class="en">out of distribution</span></div>
-    <div><span class="sv">hitta modellen själv</span><span class="en">finding the model itself</span></div><div class="arrow">↔</div><div class="r"><span class="sv">ekvationsupptäckt (SINDy)</span><span class="en">equation discovery (SINDy)</span></div>
-  </div>
 
   <h3 class="sub"><span class="sv">Källor</span><span class="en">Sources</span></h3>
   <ul class="refs">
