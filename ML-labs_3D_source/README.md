@@ -15,8 +15,7 @@ Every number on the pages is calculated in the browser with the same formulas as
 | `src/engine/i18n.js`, `src/engine/style.css` | Swedish/English text and number formats; layout and colours |
 | `src/pi/` | ML-labb 1: `data.js` (all results), `scenes.js` (7 figures), `page.html` (text) |
 | `src/fjader/` | ML-labb 3: `data.js` (all results and the equation discovery), `scenes.js` (8 figures), `page.html` (text) |
-| `src/iso/` | the isometric cutaways in the application sections: `wheel.js` (lab 1, wheel-speed sensor), `elasto.js` (lab 3, shear-wave elastography), `drop.js` (lab 3, drop test of a fall sensor), `common.js` |
-| `vendor/anatomy/` | the Anatomy kit (`iso-kit.mjs`, `lathe.mjs`, `tube.mjs`, MIT licence) that the cutaways are drawn with |
+| `src/machines/` | the interactive 3D machines in the application sections: `explorer.js` (tap a part, info cards, modes, guided tour, camera flights), `studio.js` (studio lighting, materials, glow shaders, geometry helpers), `car.js` (lab 1, self-driving car), `scanner.js` (lab 3, ultrasound scanner with elastography), `watch.js` (lab 3, smartwatch with fall detection) |
 | `tools/run_notebooks.py` | runs both notebooks, saves their outputs and writes `data/*.json` |
 | `tools/showcase/` | makes the README banners from screenshots of the pages (see below) |
 | `fonts/` | Fira Sans and Fira Math subsets ([SIL Open Font License 1.1](fonts/OFL.txt)) |
@@ -46,9 +45,16 @@ node build.mjs --deploy
 
 The pages are published with GitHub Pages from the `docs/` folder of this repository.
 
-## The isometric cutaways
+## The machine explorers
 
-The three cutaways in the application sections follow the method of the [Anatomy](https://github.com/wheresryan22/anatomy) skill: a real machine built from many small solid parts, one lit part to watch (the sensor, the shear wave, the mass on its spring), a live readout from the same model that moves the parts, calm motion that stops off screen, and a still picture under reduced motion. They take the group's own numbers from the page (*k* in lab 1; the spring constant and the accelerometer readings in lab 3). The skill's line check (`node scripts/lines.mjs page.html` in the Anatomy repository, which checks that every line ends on something) reports 0 floating line ends for all three.
+Each application section has an interactive 3D model of a modern machine where the lab's result is used: a self-driving car (lab 1), an ultrasound scanner with shear-wave elastography and a smartwatch with fall detection (lab 3). The reader turns the machine and taps any part, or one of the glowing points. The part lights up, the rest turns into a faint outline, the camera flies to it, and a card explains what the part does and where the lab's own numbers are used in it (*k* ± uncertainty in lab 1; the spring constant, *g* and the accelerometer readings in lab 3). The cards also link to the physics of Fysik 1 (echoes, waves, energy, Hooke's law).
+
+- **Car:** *X-ray* shows the battery, the motor, the driving computer, the wheel-speed sensors with their toothed rings, and data flowing along the cables. *Sensors* shows the lidar point cloud, the cameras' views, the radar and the parking sensors. *Drive* counts wheel turns and pulses and shows how far off the car would be with the group's *k* instead of π.
+- **Ultrasound scanner:** the monitor shows a live liver scan with a stiffness map. *Measure stiffness* compares a healthy liver, the group's spring as a column of liver (*E* = *k*·*l*/*A*) and a liver with cirrhosis; the shear wave crosses the box at *c* = √(*E*/3*ρ*), slowed down 100 times.
+- **Smartwatch:** *Open it up* separates the glass, the display, the board with its chips, the battery, the haptic motor and the heart sensor. *Simulate a fall* plays a fall on the screen, beside a magnified accelerometer chip whose silicon mass hangs on silicon springs and moves against a 0–3 g scale with the group's readings (1 g in the hand, about 0 g in free fall, a jolt at the impact).
+- *Guided tour* steps through every part by itself. On a phone the card opens under the model. Each model only draws while it is on screen, and it stands still under reduced motion.
+
+The models are built in code with three.js (no downloaded 3D files): smooth lofted and extruded shapes, a studio environment map for the reflections, canvas textures for the screens and Fresnel shaders for the outlines and the X-ray view.
 
 ## Banners and the landing page
 

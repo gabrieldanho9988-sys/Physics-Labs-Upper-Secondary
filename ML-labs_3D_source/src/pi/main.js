@@ -3,7 +3,8 @@ import { initLang, onLang, fmt, fmtS, T, withUnc, inLangOf } from '../engine/i18
 import { boot3D } from '../engine/main.js';
 import { readData } from './data.js';
 import { makeScenes } from './scenes.js';
-import { mountWheel } from '../iso/wheel.js';
+import { mountMachine } from '../machines/explorer.js';
+import { carMachine } from '../machines/car.js';
 
 const R = readData();
 if (R.personal) document.documentElement.classList.add('has-personal');
@@ -69,8 +70,9 @@ function render() {
 onLang(render);
 initLang();
 boot3D(makeScenes(R));
-const wheelEl = document.querySelector('[data-iso="wheel"]');
-if (wheelEl) mountWheel(wheelEl, { k: R.k, odoPerKm: R.odoPerKm, fig: 'Fig 6' });
+// the interactive 3D car in the application section
+const carEl = document.querySelector('[data-machine="car"]');
+if (carEl) mountMachine(carEl, carMachine({ k: R.k, sk: R.sk, odoPerKm: R.odoPerKm }));
 
 // a new link with other data (#...) in the same tab: start again with that data
 window.addEventListener('hashchange', () => location.reload());

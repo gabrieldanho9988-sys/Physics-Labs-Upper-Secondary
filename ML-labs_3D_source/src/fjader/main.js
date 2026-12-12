@@ -3,8 +3,9 @@ import { initLang, onLang, fmt, T, inLangOf } from '../engine/i18n.js';
 import { boot3D } from '../engine/main.js';
 import { readData, TERMS } from './data.js';
 import { makeScenes } from './scenes.js';
-import { mountElasto } from '../iso/elasto.js';
-import { mountDrop } from '../iso/drop.js';
+import { mountMachine } from '../machines/explorer.js';
+import { scannerMachine } from '../machines/scanner.js';
+import { watchMachine } from '../machines/watch.js';
 
 const R = readData();
 const A = R.A, B = R.B, C = R.C, D = C.discovery;
@@ -52,10 +53,11 @@ function render() {
 onLang(render);
 initLang();
 boot3D(makeScenes(R));
-const elastoEl = document.querySelector('[data-iso="elasto"]');
-if (elastoEl) mountElasto(elastoEl, { k: B.k, fig: 'Fig 6' });
-const dropEl = document.querySelector('[data-iso="drop"]');
-if (dropEl) mountDrop(dropEl, { accHand: A.accHand, accFlight: A.accFlight, accPeak: A.accPeak, fig: 'Fig 8' });
+// the interactive 3D machines in the healthcare section
+const scanEl = document.querySelector('[data-machine="scanner"]');
+if (scanEl) mountMachine(scanEl, scannerMachine({ k: B.k }));
+const watchEl = document.querySelector('[data-machine="watch"]');
+if (watchEl) mountMachine(watchEl, watchMachine({ accHand: A.accHand, accFlight: A.accFlight, accPeak: A.accPeak, k: B.k, g: A.g_v }));
 
 // a new link with other data (#...) in the same tab: start again with that data
 window.addEventListener('hashchange', () => location.reload());
