@@ -3,6 +3,7 @@ import { initLang, onLang, fmt, fmtS, T, withUnc, inLangOf } from '../engine/i18
 import { boot3D } from '../engine/main.js';
 import { readData } from './data.js';
 import { makeScenes } from './scenes.js';
+import { mountWheel } from '../iso/wheel.js';
 
 const R = readData();
 if (R.personal) document.documentElement.classList.add('has-personal');
@@ -68,6 +69,8 @@ function render() {
 onLang(render);
 initLang();
 boot3D(makeScenes(R));
+const wheelEl = document.querySelector('[data-iso="wheel"]');
+if (wheelEl) mountWheel(wheelEl, { k: R.k, odoPerKm: R.odoPerKm, fig: 'Fig 6' });
 
 // a new link with other data (#...) in the same tab: start again with that data
 window.addEventListener('hashchange', () => location.reload());

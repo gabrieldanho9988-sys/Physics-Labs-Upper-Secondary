@@ -15,6 +15,8 @@ Every number on the pages is calculated in the browser with the same formulas as
 | `src/engine/i18n.js`, `src/engine/style.css` | Swedish/English text and number formats; layout and colours |
 | `src/pi/` | ML-labb 1: `data.js` (all results), `scenes.js` (7 figures), `page.html` (text) |
 | `src/fjader/` | ML-labb 3: `data.js` (all results and the equation discovery), `scenes.js` (8 figures), `page.html` (text) |
+| `src/iso/` | the isometric cutaways in the application sections: `wheel.js` (lab 1, wheel-speed sensor), `elasto.js` (lab 3, shear-wave elastography), `drop.js` (lab 3, drop test of a fall sensor), `common.js` |
+| `vendor/anatomy/` | the Anatomy kit (`iso-kit.mjs`, `lathe.mjs`, `tube.mjs`, MIT licence) that the cutaways are drawn with |
 | `tools/run_notebooks.py` | runs both notebooks, saves their outputs and writes `data/*.json` |
 | `tools/showcase/` | makes the README banners from screenshots of the pages (see below) |
 | `fonts/` | Fira Sans and Fira Math subsets ([SIL Open Font License 1.1](fonts/OFL.txt)) |
@@ -43,6 +45,10 @@ node build.mjs --deploy
 ```
 
 The pages are published with GitHub Pages from the `docs/` folder of this repository.
+
+## The isometric cutaways
+
+The three cutaways in the application sections follow the method of the [Anatomy](https://github.com/wheresryan22/anatomy) skill: a real machine built from many small solid parts, one lit part to watch (the sensor, the shear wave, the mass on its spring), a live readout from the same model that moves the parts, calm motion that stops off screen, and a still picture under reduced motion. They take the group's own numbers from the page (*k* in lab 1; the spring constant and the accelerometer readings in lab 3). The skill's line check (`node scripts/lines.mjs page.html` in the Anatomy repository, which checks that every line ends on something) reports 0 floating line ends for all three.
 
 ## Banners and the landing page
 
