@@ -434,7 +434,7 @@ export function carMachine(lab = {}, o = {}) {
     hint: 'Drag to turn it · tap any part or glowing point', aspect: 1.72, aspectNarrow: 0.95,
     fov: 30, exposure: 1.0, keyLight: 1.75, keyDir: [-0.4, 1.2, 0.7], hemi: 0.3,
     floor: { y: 0, size: 14, shadow: 0.55, tint: 0x33445f },
-    home: { center: [0.02, 0.8, 0], radius: 2.4, box: [[-2.2, 0, -0.95], [2.25, 1.85, 0.95]], dir: [0.76, 0.3, 0.58], narrowScale: 1.0 },
+    home: { center: [0.02, 0.8, 0], radius: 2.4, box: [[-2.2, 0, -0.95], [2.25, 1.85, 0.95]], dir: [0.76, 0.3, 0.58], narrowScale: 1.12 },
     ghost: { color: 0x6fcfff, intensity: 0.3, lines: 36 },
     parts,
     modes: [
